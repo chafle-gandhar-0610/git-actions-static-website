@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenskart Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+
+        .hto-booking-card {
+            border: 1px solid #eaeaea;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            background-color: #fff;
+            padding: 30px;
+        }
+
+        .hto-section {
+            margin-bottom: 60px;
+        }
+
+        .hto-section-title {
+            color: #000042;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .hto-video-container {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background-color: #f5f5f5;
+        }
+
+        .hto-video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========================================================= BOOKING CARD =============================================== */
+
+        .icon-circle-sm {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .bg-soft-green {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        .bg-soft-red {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .icon-circle-lg {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background-color: #f8fbff;
+            /* Very faint blue/grey */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #000042;
+            border: 1px solid #f0f0f0;
+        }
+
+        .dashed-divider {
+            border: 0;
+            border-top: 1px dashed #d1d5db;
+            margin: 24px 0;
+        }
+
+        .btn-navy {
+            background-color: #000042;
+            color: #ffffff;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-navy:hover {
+            background-color: #000042;
+            color: #ffffff;
+            opacity: 0.9;
+        }
+
+        /* ====================================================== 6 SIGNS ============================================================= */
+
+        .signs-main {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+        }
+
+        .sign-card {
+            flex: content;
+            width: 160px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" style="padding: 0px;">
+        <div class="container-fluid" style="background-color: #000042; height: 68px;">
+
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <a class="navbar-brand" href="index.html">
+                        <h3 style="font-weight: bolder;">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrcVfI5uSAjmDn-Omt8Pm_VB5GJHt93OawjT8P80O-aw&s=10"
+                                alt="LensKart" width="75" height="75">
+                            <span style="color: #ffffff;">lenskart</span> <span style="color: #9999B3;"> at
+                            </span><span style="color: #ffffff;">home</span>
+                        </h3>
+                    </a>
+                </ul>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0"></ul>
+            </div>
+
+
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row position-relative">
+
+            <div class="col-12 col-lg-7">
+
+                <section class="hto-section">
+                    <div class="hto-video-container">
+                        <video autoplay muted loop playsinline>
+                            <source src="https://static.lenskart.io/video/yt-videos/EyeTest-Square-LK@Home.mp4#t=0.1"
+                                type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </section>
+
+                <section id="hto-signs" class="hto-section">
+                    <div style="background-color: #F7F2ED; border-radius: 24px; padding: 30px; position: relative;">
+
+                        <div style="display: flex; align-items: center; margin-bottom: 25px;">
+                            <div
+                                style="font-size: 4.5rem;font-weight: 800; color: #000042; line-height: 0.8; margin-right: 15px;">
+                                6</div>
+                            <h3 class="signs-title" style="font-size: 1.5rem; color: #000042; margin-bottom: 0;">Signs
+                                you<br>need an eyetest</h3>
+                        </div>
+
+                        <div class="signs-main">
+
+                            <div class="sign-card" style="margin-right: 40px;">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/EyeWithDrop.svg" alt=""
+                                    style="margin-right: 20px;">
+                                <span>Water Eyes Dicomfort</span>
+                            </div>
+
+                            <div class="sign-card" style="margin-right: 40px;">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/PersonTwo.svg" alt=""
+                                    style="margin-right: 20px;">
+                                <span>Frequent Neck Pain</span>
+                            </div>
+
+                            <div class="sign-card">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/Person.svg" alt=""
+                                    style="margin-right: 20px;">
+                                <span>Frequent Headeaches</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <section id="hto-faqs" class="hto-section">
+                    <div style="border-radius: 24px; padding: 30px; position: relative;">
+                        <div style="display: flex; align-items: center; margin-bottom: 25px;">
+                            <h3 class="signs-title"
+                                style="font-size: 2rem; font-weight: 600; color: #000042; margin-bottom: 0; ">FAQs About
+                                Home Eye Tests</h3>
+                        </div>
+
+                        <div class="accordion" id="accordionExample" style="border: none;">
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        What is Lenskart Home Eye Test?
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        The Lenskart Home Eye Test experience, which brings the complete store to your
+                                        door. Opt for an eye test (performed by a certified optometrist) for yourself &
+                                        your family for only ₹99, a free eyewear frame trial, and the option to try and
+                                        shop from 150+ eyewear frames. All from the comfort of your home!
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        Why Should I Opt for the Lenskart Home Eye Test?
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        Our home eye check-up offers the following benefits:
+                                        <ul>
+                                            <li>Safe, convenient & economical eye care.</li>
+                                            <li>Eye tests performed by certified optometrists in just 15 minutes.</li>
+                                            <li>Use of state-of-the-art testing equipment.</li>
+                                            <li>12-step eye test for accurate prescription.</li>
+                                            <li>A great shopping experience-try & buy from 150+ eyewear styles.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree" aria-expanded="false"
+                                        aria-controls="collapseThree">
+                                        What Cities Is this Service Available In?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        We are currently serviceable in Delhi NCR, Bangalore, Mumbai, Kolkata,
+                                        Hyderabad, Pune, Ahmedabad, Durgapur, Mysore, Coimbatore, Hubli, Pondicherry,
+                                        Visakhapatnam, Chennai, Patna, Madurai, Guwahati, Bhubaneswar, Nagpur, Ranchi,
+                                        Kochi, Jaipur, Chandigarh, Lucknow, Agra, Indore, Amritsar, Dehradun, Kanpur,
+                                        Bhopal, Ludhiana, Solapur, Prayagraj, Jammu.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree" aria-expanded="false"
+                                        aria-controls="collapseThree">
+                                        Where to Go for an Eye Check-Up?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        For a basic eye check-up, there's no need to go anywhere. Lenskart offers the
+                                        convenient HTO Service, allowing you to undergo your eye test in the comfort of
+                                        your own home.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree" aria-expanded="false"
+                                        aria-controls="collapseThree">
+                                        How Much Does the Lenskart Eye Check Up Cost?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        You can book an eye test for only ₹99, which is free for Gold members.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree" aria-expanded="false"
+                                        aria-controls="collapseThree">
+                                        How to Test Eye Power at Home?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        You can conduct a basic test for your eyesight at home using a Snellen chart,
+                                        which displays letters in various sizes. Stand about 10 feet away, cover one
+                                        eye, and read the smallest line you can clearly see. Repeat with the other eye.
+                                        Remember, this test doesn't replace a comprehensive eye exam by an optometrist
+                                        or ophthalmologist for accurate assessment and prescription. This is where
+                                        Lenskart comes to your rescue. Lenskart’s Home Eye Test is conducted by
+                                        professional Optometrists at the convenience of your home.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree" aria-expanded="false"
+                                        aria-controls="collapseThree">
+                                        How to Check Your Eyesight at Home?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        Checking your eyesight at home can be done using a Snellen chart, but there are
+                                        other methods you can try as well, such as an Amsler grid, a near vision test
+                                        with reading material, or a visual acuity test using smartphone apps. However,
+                                        for a comprehensive and precise evaluation, Lenskart's Home Eye Test remains an
+                                        ideal solution. Our certified optometrists bring advanced tools to your
+                                        doorstep, conducting a thorough eye test within 5 minutes at a nominal cost of
+                                        ₹99, ensuring accurate results in the comfort of your home..
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border: none;">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree" aria-expanded="false"
+                                        aria-controls="collapseThree">
+                                        How to Check the Eye Number at Home?
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body">
+                                        Checking your eye number at home can be challenging without proper tools.
+                                        However, you can use a basic method by covering one eye and focusing on an
+                                        object at a distance, then repeating with the other eye. If objects appear
+                                        blurry, it might indicate a vision issue. For a precise evaluation, visiting an
+                                        optometrist or using services like Lenskart's Home Eye Test, which conducts
+                                        comprehensive eye exams at home for a minimal cost, is recommended for accurate
+                                        assessment of your eye number.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding: 10px; padding-left: 20px;">
+                            <span style="color: #000042;">Need more help</span>
+                            <span style="padding-left: 65%;">Chat with Us</span>
+                        </div>
+
+
+                    </div>
+                </section>
+
+                <section id="hto-reviews" class="hto-section">
+                </section>
+
+            </div>
+
+            <div class="col-12 col-lg-4 offset-lg-1">
+
+                <div class="sticky-booking-wrapper">
+                    <div class="hto-booking-card">
+
+                        <h3 class="fw-bold mb-1">Lenskart at Home</h3>
+                        <p class="mb-2 ">Eye Test & Frame Trial Service</p>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <span class="ms-2 small text-dark">4.9</span>
+                            <span class="ms-1 small text-decoration-underline">(17k)</span>
+                        </div>
+
+                        <h6 class="fw-bold mb-3 fs-6">Eye test eligibility</h6>
+
+                        <ul class="list-unstyled mb-0">
+                            <li class="d-flex align-items-start mb-3">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/HTOAppointmentConfirmed.svg"
+                                    alt="">
+                                <span class="text-dark" style="font-size: 0.9rem;">A well-lit room with 10 ft space is
+                                    required</span>
+                            </li>
+                            <li class="d-flex align-items-start mb-3">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/HTOAppointmentConfirmed.svg"
+                                    alt="">
+                                <span class="text-dark" style="font-size: 0.9rem;">Required age for eye test is 14 - 75
+                                    years</span>
+                            </li>
+                            <li class="d-flex align-items-start">
+                                <img src="https://static.lenskart.com/media/desktop/img/DesignStudioIcons/RedCross.svg"
+                                    alt="">
+                                <span class="text-dark" style="font-size: 0.9rem;">Not for Diabetics or those with High
+                                    BP (Clinical eye test is required)</span>
+                            </li>
+                        </ul>
+
+                        <hr class="dashed-divider">
+
+                        <h6 class="fw-bold mb-3 fs-6">What to expect?</h6>
+
+                        <ul class="list-unstyled mb-4">
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/EyeWithTorch.svg" alt="">
+                                <span class="text-dark" style="font-size: 0.9rem;">12 Step Eye Checkup by certified
+                                    professionals</span>
+                            </li>
+                            <li class="d-flex align-items-center mb-3">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/EyeWithBoxes.svg" alt="">
+                                <span class="text-dark" style="font-size: 0.9rem;">Latest Eye Test Equipments</span>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <img src="https://static.lenskart.com/media/desktop/img/HTO/EyeWithBoxes.svg" alt="">
+                                <span class="text-dark" style="font-size: 0.9rem;">Try 150+ frames at home</span>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3 mt-5">
+                            <span class="fw-bold" style="font-size: 0.95rem; ">Lenskart at Home</span>
+                            <div>
+                                <span class="text-muted text-decoration-line-through me-2"
+                                    style="font-size: 0.9rem;">₹120</span>
+                                <span class="fw-bold text-dark fs-5">₹99</span>
+                            </div>
+                        </div>
+
+                        <button class="btn w-100 fw-bold py-3 btn-navy">BOOK APPOINTMENT</button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        
+    </script>
+
+</body>
+
+</html>
