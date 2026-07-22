@@ -7,6 +7,7 @@
     <title>SunGlasses</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
     <style>
         * {
@@ -20,10 +21,66 @@
             background-color: #ffffff;
         }
 
-        .navbar {
-            position: relative;
+        /* ========================= TOP UTILITY BAR ========================= */
+        .top-utility-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 0.75rem;
+            padding: 6px 0;
         }
 
+        .utility-links {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .utility-links li {
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .utility-links li:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 12px;
+            width: 1px;
+            background-color: #ccc;
+        }
+
+        .utility-links a {
+            color: #000042;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: opacity 0.2s;
+        }
+
+        .utility-links a:hover {
+            opacity: 0.7;
+        }
+
+        .contact-number {
+            color: #000042;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .contact-number i {
+            margin-right: 6px;
+            font-size: 1rem;
+        }
+
+        /* =============================================== NAVBAR ========================================== */
         .mega-menu {
             position: absolute;
             left: 0;
@@ -76,40 +133,102 @@
             color: #333;
         }
 
-        .icon-grid-item i {
-            font-size: 2rem;
-            color: #666;
-            display: block;
-            margin-bottom: 5px;
+        /* ========================= SEARCH DROPDOWN ========================= */
+        .search-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 15px;
+            width: 300px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1060;
+            overflow: hidden;
+            border: 1px solid #eaeaea;
         }
 
-        /* =========================
-   PLP LAYOUT & STICKY SIDEBAR
-   ========================= */
-        /* Assuming your navbar is roughly 80px tall. Adjust this if it's taller/shorter. */
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #f5f5f5;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .search-result-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-right: 12px;
+        }
+
+        .search-result-details h6 {
+            margin: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #000042;
+        }
+
+        .search-result-details p {
+            margin: 0;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .search-see-all {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #00bac6;
+            background: #fdfdfd;
+            text-decoration: none;
+        }
+
+        .search-see-all:hover {
+            text-decoration: underline;
+            color: #008b94;
+        }
+
+        /* ================================= SIDEBAR ====================================================== */
         :root {
             --navbar-height: 80px;
         }
 
-        .sidebar-wrapper {
-            position: sticky;
-            top: var(--navbar-height);
-            /* Sticks right below the navbar */
-            height: calc(100vh - var(--navbar-height));
-            /* Fills the rest of the screen */
-            overflow-y: auto;
-            /* Allows the sidebar itself to scroll if filters are long */
-            padding-right: 15px;
+        @media (min-width: 992px) {
+            .sidebar-wrapper {
+                position: sticky;
+                top: 100px;
+                height: calc(100vh - 100px);
+                overflow-y: auto;
+                padding-right: 15px;
+            }
+
+            .sidebar-wrapper::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .sidebar-wrapper::-webkit-scrollbar-thumb {
+                background-color: #e0e0e0;
+                border-radius: 10px;
+            }
         }
 
-        /* Hide scrollbar for the sidebar to keep it clean */
-        .sidebar-wrapper::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .sidebar-wrapper::-webkit-scrollbar-thumb {
-            background-color: #e0e0e0;
-            border-radius: 10px;
+        .mega-menu img {
+            max-width: 100%;
+            height: auto;
         }
 
         /* ==================================================PRODUCT CARD====================================================== */
@@ -121,6 +240,7 @@
             transition: box-shadow 0.2s ease;
             background: #fff;
             cursor: pointer;
+            height: 100%;
         }
 
         .product-card:hover {
@@ -136,19 +256,6 @@
             font-weight: bold;
             display: inline-flex;
             align-items: center;
-        }
-
-        .wishlist-icon {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            color: #999;
-            cursor: pointer;
-            font-size: 1.2rem;
-        }
-
-        .wishlist-icon:hover {
-            color: #ff4d4f;
         }
 
         .size-badge {
@@ -169,20 +276,116 @@
             border: 1px solid #ccc;
             margin-left: 4px;
         }
+
+        /* ========================= ACCOUNT DROPDOWN ========================= */
+        .account-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 220px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1060;
+            padding: 10px 0;
+            border: 1px solid #eaeaea;
+        }
+
+        .account-dropdown-container:hover .account-dropdown-menu {
+            display: block;
+        }
+
+        .account-item {
+            display: block;
+            padding: 12px 20px;
+            color: #000042;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+
+        .account-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .modal-content input.form-control {
+            background-color: #ffffff;
+            border: 1px solid #d3d3d3;
+        }
+
+        .modal-content input.form-control:focus {
+            box-shadow: none;
+            border-color: #000042;
+        }
+
+        /* ====================================== RESPONSIVE ================================== */
+        @media (max-width: 991.98px) {
+            .navbar.sticky-top { top: 0 !important; }
+            
+            .mega-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                display: none;
+                padding: 15px 0 !important;
+            }
+            .nav-item.mega-dropdown:hover .mega-menu,
+            .nav-item.mega-dropdown:focus-within .mega-menu {
+                display: block; 
+            }
+            .mega-menu .col-md-4 { margin-bottom: 20px; }
+
+            #search-form input { width: 100% !important; max-width: 100%; }
+            .search-dropdown-menu { position: static; width: 100%; margin-top: 10px; }
+            .account-dropdown-menu { position: static; width: 100%; box-shadow: none; border: 1px solid #eee; margin-top: 10px; }
+        }
     </style>
 </head>
 
 <body>
+    <!-- =============================================== TOP UTILITY BAR ========================= -->
+    <div class="top-utility-bar d-none d-lg-block sticky-top">
+        <div class="container-fluid px-4">
+            <div class="d-flex justify-content-between align-items-center">
+
+                <ul class="utility-links">
+                    <li class="ps-0"><a href="#">Corporate</a></li>
+                    <li><a href="#">StoreLocator</a></li>
+                    <li><a href="#">Singapore</a></li>
+                    <li><a href="#">UAE</a></li>
+                    <li><a href="#">John Jacobs</a></li>
+                    <li><a href="#">Aqualens</a></li>
+                    <li><a href="#">Cobrowsing</a></li>
+                    <li><a href="#">Engineering Blog</a></li>
+                    <li><a href="#">Partner With Us</a></li>
+                </ul>
+
+                <div>
+                    <a href="tel:9999899998" class="contact-number">
+                        <i class="bi bi-telephone"></i> 99998 99998
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
     <!-- ===================================================Navigation Bar ======================================================= -->
-    <nav class="navbar navbar-expand-lg sticky-top" stype s>
+    <nav class="navbar navbar-expand-lg shadow-sm sticky-top" style="background-color: #fcfcfccc; top: 37px;">
         <div class="container-fluid">
             <!-- =================================================== LOGO ======================================================== -->
             <a class="navbar-brand" href="index.html">
                 <img src="data:image/png;base64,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"
                     alt="LensKart" width="49" height="24">
             </a>
+
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100">
                     <!-- =================================================EyeGlasses =================================================== -->
                     <li class="nav-item mega-dropdown py-2 px-3">
                         <a class="nav-link fw-bold" style="color: #000042;" href="eyeglasses.html">EYEGLASSES</a>
@@ -662,11 +865,12 @@
                         </div>
                     </li>
 
-                    <li class="nav-item py-2 px-3">
-                        <form class="d-flex" role="search">
-                            <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search"
-                                style="width: 300px; height: 40px; background-color: #F7F7F9; color: #000042;" />
+                    <li class="nav-item py-2 px-3 position-relative" id="search-container">
+                        <form class="d-flex" role="search" id="search-form">
+                            <input class="form-control me-1" id="search-input" type="search" placeholder="What are you looking for?"
+                                autocomplete="off" style="width: 100%; max-width: 300px; height: 40px; background-color: #F7F7F9; color: #000042;" />
                         </form>
+                        <div id="search-dropdown" class="search-dropdown-menu shadow-sm"></div>
                     </li>
 
                     <li class="nav-item py-2 px-3">
@@ -677,17 +881,29 @@
                     </li>
 
                     <li class="nav-item py-2 px-3">
-                        <a href="#">
-                            <img src="https://assets.lenskart.com/images/2026/01/19/local_mall-2.svg" alt="Heart"
+                        <a href="cart.html" class="cart-nav-link">
+                            <img src="https://assets.lenskart.com/images/2026/01/19/local_mall-2.svg" alt="Cart"
                                 width="30" height="30">
                         </a>
                     </li>
 
-                    <li class="nav-item py-2 px-3">
-                        <a href="#">
-                            <img src="https://assets.lenskart.com/images/2026/01/15/Account-Icon.svg" alt="Heart"
+                    <!-- ========================================== ACCOUNT DROPDOWN ========================================== -->
+                    <li class="nav-item py-2 px-3 position-relative account-dropdown-container">
+                        <a href="#" class="text-decoration-none d-flex align-items-center" id="account-icon-link">
+                            <img src="https://assets.lenskart.com/images/2026/01/15/Account-Icon.svg" alt="Account"
                                 width="30" height="30">
                         </a>
+
+                        <!-- Hover Dropdown -->
+                        <div class="account-dropdown-menu shadow-sm">
+                            <a href="#" class="account-item fw-bold" id="nav-auth-link" data-bs-toggle="modal"
+                                data-bs-target="#signInModal">Sign in/Sign up</a>
+                            <a href="#" class="account-item">Track Order</a>
+                            <a href="#" class="account-item">Locate a store</a>
+                            <a href="hto.html" class="account-item">Try @ Home</a>
+                            <a href="#" class="account-item text-danger fw-bold" id="nav-logout-link"
+                                style="display: none;">Sign Out</a>
+                        </div>
                     </li>
 
                 </ul>
@@ -697,233 +913,171 @@
 
     <main class="container-fluid px-4 mt-4">
         <div class="row">
+            <div class="col-lg-3 col-xl-2">
+                <button class="btn border border-dark w-100 d-lg-none mb-3 fw-bold" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+                    <i class="bi bi-funnel"></i> Filters & Sort
+                </button>
 
-            <div class="col-lg-3 col-xl-2 d-none d-lg-block">
-                <div class="sidebar-wrapper">
-
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <span class="fw-bold"><img src="https://assets.lenskart.com/images/2026/02/03/swap_vert.svg"
-                                alt=""> Sort By</span>
-                        <select class="form-select form-select-sm w-50">
-                            <option>Recommended</option>
-                            <option>Best Sellers</option>
-                            <option>New Arrivals</option>
-                            <option>Price: Low to High</option>
-                            <option>Price: High to Low</option>
-                        </select>
+                <div class="offcanvas-lg offcanvas-start sidebar-wrapper w-100" tabindex="-1" id="sidebarOffcanvas">
+                    <div class="offcanvas-header border-bottom d-lg-none">
+                        <h5 class="offcanvas-title fw-bold" style="color: #000042;">Filters & Sort</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <span class="fw-bold">Try in 3D</span>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="try3dSwitch">
+                    <div class="offcanvas-body flex-column p-3 p-lg-0">
+                        <div class="d-flex justify-content-between align-items-center mb-4 mt-3 mt-lg-0">
+                            <span class="fw-bold"><img src="https://assets.lenskart.com/images/2026/02/03/swap_vert.svg"
+                                    alt=""> Sort By</span>
+                            <select class="form-select form-select-sm w-50">
+                                <option>Recommended</option>
+                                <option>Best Sellers</option>
+                                <option>New Arrivals</option>
+                                <option>Price: Low to High</option>
+                                <option>Price: High to Low</option>
+                            </select>
                         </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="fw-bold">Try in 3D</span>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="try3dSwitch">
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold mb-3"><img
+                                src="https://assets.lenskart.com/images/2026/02/03/filter-funnel-01.svg" alt="">
+                            Filters</h6>
+
+                        <div class="accordion accordion-flush" id="filterAccordion">
+                            <!-- Price -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#filterPrice">Price</button>
+                                </h2>
+                                <div id="filterPrice" class="accordion-collapse collapse">
+                                    <div class="accordion-body px-0">
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                data-filter-type="price" type="checkbox" value="0-999" id="price1"><label
+                                                class="form-check-label" for="price1">₹0-₹999</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                data-filter-type="price" type="checkbox" value="1000-1999"
+                                                id="price2"><label class="form-check-label" for="price2">₹1000-₹1999</label>
+                                        </div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                data-filter-type="price" type="checkbox" value="2000-2999"
+                                                id="price3"><label class="form-check-label" for="price3">₹2000-₹2999</label>
+                                        </div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                data-filter-type="price" type="checkbox" value="3000-3999"
+                                                id="price4"><label class="form-check-label" for="price4">₹3000-₹3999</label>
+                                        </div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                data-filter-type="price" type="checkbox" value="4000-4999"
+                                                id="price5"><label class="form-check-label" for="price5">₹4000-₹4999</label>
+                                        </div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                data-filter-type="price" type="checkbox" value="5000+" id="price6"><label
+                                                class="form-check-label" for="price6">Above
+                                                ₹5000</label></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#filterGender">Gender</button>
+                                </h2>
+                                <div id="filterGender" class="accordion-collapse collapse">
+                                    <div class="accordion-body px-0">
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="men" data-filter-type="gender" id="genderMen"><label
+                                                class="form-check-label" for="genderMen">Men</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="women" data-filter-type="gender"
+                                                id="genderWomen"><label class="form-check-label"
+                                                for="genderWomen">Women</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="unisex" data-filter-type="gender"
+                                                id="genderUnisex"><label class="form-check-label"
+                                                for="genderUnisex">Unisex</label></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Frame Size -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#filterSize">Frame Size</button>
+                                </h2>
+                                <div id="filterSize" class="accordion-collapse collapse">
+                                    <div class="accordion-body px-0">
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="S" data-filter-type="size" id="sizeS"><label
+                                                class="form-check-label" for="sizeS">S</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="M" data-filter-type="size" id="sizeM"><label
+                                                class="form-check-label" for="sizeM">M</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="L" data-filter-type="size" id="sizeL"><label
+                                                class="form-check-label" for="sizeL">L</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="XL" data-filter-type="size" id="sizeXL"><label
+                                                class="form-check-label" for="sizeXL">XL</label></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Brand -->
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#filterBrand">Brand</button>
+                                </h2>
+                                <div id="filterBrand" class="accordion-collapse collapse">
+                                    <div class="accordion-body px-0">
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="john-jacobs" data-filter-type="brand"
+                                                id="brandJJ"><label class="form-check-label" for="brandJJ">John
+                                                Jacobs</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="lenskart-air" data-filter-type="brand"
+                                                id="brandAir"><label class="form-check-label" for="brandAir">Lenskart
+                                                Air</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="hustlr" data-filter-type="brand"
+                                                id="brandHustlr"><label class="form-check-label" for="brandHustlr">Lenskart
+                                                Hustlr</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="lenskart-studio" data-filter-type="brand"
+                                                id="brandStudio"><label class="form-check-label" for="brandStudio">Lenskart
+                                                Studio</label></div>
+                                        <div class="form-check mb-2"><input class="form-check-input filter-checkbox"
+                                                type="checkbox" value="vincent-chase" data-filter-type="brand"
+                                                id="brandVC"><label class="form-check-label" for="brandVC">Vincent
+                                                Chase</label></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn w-100 mt-4 text-white apply-filters-btn"
+                            style="background-color: #8b8b9e;" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas">Apply</button>
                     </div>
-                    <!-- ==================================================Filters===================================================== -->
-                    <h6 class="fw-bold mb-3"><img
-                            src="https://assets.lenskart.com/images/2026/02/03/filter-funnel-01.svg" alt=""> Filters
-                    </h6>
-
-                    <div class="accordion accordion-flush" id="filterAccordion">
-
-                        <!-- =================================================Price==================================================== -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
-                                    data-bs-toggle="collapse" data-bs-target="#filterFrameType">
-                                    Price
-                                </button>
-                            </h2>
-                            <div id="filterFrameType" class="accordion-collapse collapse ">
-                                <div class="accordion-body px-0">
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="full-rim"
-                                            id="fullRim">
-                                        <label class="form-check-label" for="fullRim">₹0-₹999</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="half-rim"
-                                            id="halfRim">
-                                        <label class="form-check-label" for="halfRim">₹1000-₹1999</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="full-rim"
-                                            id="fullRim">
-                                        <label class="form-check-label" for="fullRim">₹2000-₹2999</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="half-rim"
-                                            id="halfRim">
-                                        <label class="form-check-label" for="halfRim">₹3000-₹3999</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="full-rim"
-                                            id="fullRim">
-                                        <label class="form-check-label" for="fullRim">₹4000-₹4999</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="half-rim"
-                                            id="halfRim">
-                                        <label class="form-check-label" for="halfRim">Above ₹5000</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- ==============================================Gender=================================================== -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
-                                    data-bs-toggle="collapse" data-bs-target="#filterFrameType">
-                                    Gender
-                                </button>
-                            </h2>
-                            <div id="filterFrameType" class="accordion-collapse collapse">
-                                <div class="accordion-body px-0">
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="full-rim"
-                                            id="fullRim">
-                                        <label class="form-check-label" for="fullRim">Teen</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="half-rim"
-                                            id="halfRim">
-                                        <label class="form-check-label" for="halfRim">Men</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="full-rim"
-                                            id="fullRim">
-                                        <label class="form-check-label" for="fullRim">Women</label>
-                                    </div>
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="half-rim"
-                                            id="halfRim">
-                                        <label class="form-check-label" for="halfRim">Unisex</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- =========================================Frame Size==================================================== -->
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
-                                    data-bs-toggle="collapse" data-bs-target="#filterSize">
-                                    Frame Size
-                                </button>
-                            </h2>
-                            <div id="filterSize" class="accordion-collapse collapse">
-                                <div class="accordion-body px-0">
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="XS"
-                                            data-filter-type="size" id="sizeXS">
-                                        <label class="form-check-label" for="sizeXS">XS</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="S"
-                                            data-filter-type="size" id="sizeS">
-                                        <label class="form-check-label" for="sizeS">S</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="M"
-                                            data-filter-type="size" id="sizeM">
-                                        <label class="form-check-label" for="sizeM">M</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="L"
-                                            data-filter-type="size" id="sizeL">
-                                        <label class="form-check-label" for="sizeL">L</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="XL"
-                                            data-filter-type="size" id="sizeXL">
-                                        <label class="form-check-label" for="sizeXL">XL</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="8-12yrs"
-                                            data-filter-type="size" id="sizeKids">
-                                        <label class="form-check-label" for="sizeKids">8-12yrs</label>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- =========================================Brand==================================================== -->
-
-
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed px-0 fw-bold text-dark" type="button"
-                                    data-bs-toggle="collapse" data-bs-target="#filterBrand">
-                                    Brand
-                                </button>
-                            </h2>
-                            <div id="filterBrand" class="accordion-collapse collapse">
-                                <div class="accordion-body px-0">
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox"
-                                            value="john-jacobs" data-filter-type="brand" id="brandJJ">
-                                        <label class="form-check-label" for="brandJJ">John Jacobs</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="lenskart"
-                                            data-filter-type="brand" id="brandLenskart">
-                                        <label class="form-check-label" for="brandLenskart">Lenskart</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox"
-                                            value="lenskart-air" data-filter-type="brand" id="brandAir">
-                                        <label class="form-check-label" for="brandAir">Lenskart Air</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox" value="hustlr"
-                                            data-filter-type="brand" id="brandHustlr">
-                                        <label class="form-check-label" for="brandHustlr">Lenskart Hustlr</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox"
-                                            value="lenskart-studio" data-filter-type="brand" id="brandStudio">
-                                        <label class="form-check-label" for="brandStudio">Lenskart Studio</label>
-                                    </div>
-
-                                    <div class="form-check mb-2">
-                                        <input class="form-check-input filter-checkbox" type="checkbox"
-                                            value="vincent-chase" data-filter-type="brand" id="brandVC">
-                                        <label class="form-check-label" for="brandVC">Vincent Chase</label>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <button class="btn w-100 mt-4 text-white" style="background-color: #8b8b9e;">Apply</button>
-
                 </div>
             </div>
 
             <div class="col-lg-9 col-xl-10">
-                <div class="row mb-3">
+                <div class="row mb-3 mt-3 mt-lg-0">
                     <div class="col-12 text-muted small">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><a href="#">Eyewear</a></li>
-                                <li class="breadcrumb-item"><a href="#">Eyeglasses</a></li>
+                                <li class="breadcrumb-item"><a href="#">Sunglasses</a></li>
                                 <li class="breadcrumb-item"><a href="#">Promotions</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Eyeglasses</li>
+                                <li class="breadcrumb-item active" aria-current="page">Sunglasses</li>
                             </ol>
                         </nav>
                     </div>
@@ -931,7 +1085,7 @@
 
                 <div class="row">
                     <div class="col-12">
-                        <h5 class="fw-bold mb-4">Eyeglasses <span class="text-muted fw-normal fs-6">1408 Items</span>
+                        <h5 class="fw-bold mb-4">Sunglasses <span class="text-muted fw-normal fs-6">Items</span>
                         </h5>
                     </div>
                 </div>
@@ -949,811 +1103,103 @@
                     </li>
                 </ul>
 
-
                 <div class="row g-4" id="product-container">
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1200" data-frame="full-rim" data-size="XL" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.85
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC1" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/Black-Full-Rim-Square-Vincent-Chase--MIRAGE1VC-S11748-C8-Polorized-Sunglasses_vincent-chase-vc-s11748-c8-sunglasses_g_5577_218_02_2022.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/Black-Full-Rim-Square-Vincent-Chase--MIRAGE1VC-S11748-C8-Polorized-Sunglasses_vincent-chase-vc-s11748-c8-sunglasses_g_5574_218_02_2022.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/vincent-chase-vc-s11748-c8-sunglasses_g_5578_1.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                </div>
-
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC1"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC1"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View
-                                    Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background: linear-gradient(180deg, #000 50%, #d4af37 50%); width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase Polarized
-                            </h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">XL</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1200</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹2000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(40% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1000" data-frame="full-rim" data-size="L" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.8
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC2" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/silver-black-sky-blue-mirror-full-rim-aviator-shape-vincent-chase-polarized-the-metal-edit-vc-s11075-c7-polarized-sunglasses_vincent-chase-polarized-vc-s11075-c7-sunglasses_sunglasses_g_4936_1_1_5july23.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/silver-black-sky-blue-mirror-full-rim-aviator-shape-vincent-chase-polarized-the-metal-edit-vc-s11075-c7-polarized-sunglasses_vincent-chase-polarized-vc-s11075-c7-sunglasses_sunglasses_g_4934_1_1_1_5july23.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/vincent-chase-polarized-vc-s11075-c7-sunglasses_g_4939.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC2"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC2"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View
-                                    Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #8bb8e8; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">L</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1000</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹1500</span>
-                                <span class="fw-bold" style="color: #00bac6;">(33% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1000" data-frame="full-rim" data-size="L" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.8
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC3" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/grey-transparent-full-rim-geometric-vincent-chase-style-cast-pc-vc-s13833-c2-sunglasses_vincent-chase-vc-s13833-c2-suglasses_suglasses_g_6205_28july23.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/grey-transparent-full-rim-geometric-vincent-chase-style-cast-pc-vc-s13833-c2-sunglasses_vincent-chase-vc-s13833-c2-suglasses_suglasses_g_6203_28july23.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/vincent-chase-vc-s13833-c2-suglasses_g_6207.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC3"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC3"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View
-                                    Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #c0c0c0; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">L</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1000</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹1500</span>
-                                <span class="fw-bold" style="color: #00bac6;">(33% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1000" data-frame="full-rim" data-size="M" data-gender="women">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.8
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC4" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/dual-tone-silver-grey-full-rim-cat-eye-vincent-chase-economic-exclusive-range-vc-s15795-c3-sunglasses_g_7424_31_07_2023.jpg"
-                                            class="d-block w-100 h-50" alt="VC Rose Gold">
-                                    </div>
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/dual-tone-silver-grey-full-rim-cat-eye-vincent-chase-economic-exclusive-range-vc-s15795-c3-sunglasses_g_7423_31_07_2023.jpg"
-                                            class="d-block w-100 h-50" alt="VC Rose Gold">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC4"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC4"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #d1bba4; width:16px; height:16px;"></span>
-                                    <span class="color-swatch rounded-circle d-inline-block border"
-                                        style="background-color: #6c6c6c; width:16px; height:16px;"></span>
-                                    <span class="small text-muted ms-1">+1</span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">M</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1000</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹1500</span>
-                                <span class="fw-bold" style="color: #00bac6;">(33% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="john-jacobs"
-                        data-price="3000" data-frame="full-rim" data-size="L" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.85
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunJJ1" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//j/i/gold-tortoise-brown-full-rim-aviator-john-jacobs-jj-rhapsody-jj-s15328-c1-sunglasses_g_3001_02_13_23.jpg"
-                                            class="d-block w-100 h-50" alt="JJ Tortoise">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunJJ1"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunJJ1"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background: repeating-linear-gradient(45deg, #4a2f1d, #4a2f1d 5px, #8b5a2b 5px, #8b5a2b 10px); width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">John Jacobs</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">L</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹3000</span>
-                            </div>
-                            <div class="small mb-2">
-                                <span class="text-decoration-line-through text-muted">₹4000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(25% OFF)</span>
-                            </div>
-
-                            <div class="small px-2 py-1 mb-3 rounded"
-                                style="background-color: #f3f4fa; color: #333368; width: max-content; font-size: 0.75rem;">
-                                ₹1000 X 3 months | Extra ₹150 off | NO COST EMI
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1200" data-frame="full-rim" data-size="L" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white overflow-hidden">
-
-                            <div class="position-absolute top-0 start-0 px-2 py-1"
-                                style="background-color: #f15642; color: white; font-size: 0.75rem; font-weight: bold; border-bottom-right-radius: 8px; z-index: 10;">
-                                New Launch
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-start mb-2"
-                                style="margin-top: 20px;">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded ms-auto"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.95
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5 ms-2" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC5" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/black-full-rim-square-vincent-chase-vc-sun-non-metal-s19150-sunglasses_242623_dsc2698_11_05_2026.jpg"
-                                            class="d-block w-100 h-50" alt="VC Black Square">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC5"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC5"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #2b2b36; width:16px; height:16px;"></span>
-                                    <span class="color-swatch rounded-circle d-inline-block border"
-                                        style="background-color: #8f978c; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">L</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1200</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹2000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(40% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1200" data-frame="full-rim" data-size="L" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.9
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC6" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/vincent-chase-vc-s16754-c3-sunglasses_img_5759_04_03_2024.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized Black">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC6"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC6"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #1a1a1a; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase Polarized</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">L</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1200</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹2000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(40% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1200" data-frame="full-rim" data-size="XL" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.85
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC7" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/vincent-chase-vcs000557-c1-black-sunglasses_dsc9610_28_01_2025.jpg"
-                                            class="d-block w-100 h-50" alt="VC Thick Frame">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC7"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC7"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #222222; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase Polarized</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">XL</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1200</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹2000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(40% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1200" data-frame="full-rim" data-size="XL" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.85
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC8" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/gunmetal-black-full-rim-rectangle-square-vincent-chase-the-metal-edit-vc-s13830-c2-polarized-sunglasses_vincent-chase-vc-s13830-c2-suglasses_suglasses_g_4419_2_5july23.jpg"
-                                            class="d-block w-100 h-50" alt="VC Metal Aviator">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC8"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC8"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #1e2841; width:16px; height:16px;"></span>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark"
-                                        style="background-color: #3b4438; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase Polarized</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">XL</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1200</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹2000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(40% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1200" data-frame="full-rim" data-size="M" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.9
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC9" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/grey-black-full-rim-rectangle-vincent-chase-polarized-vc-sun-metal-vcs000465-sunglasses__dsc1197_28_01_2025.jpg"
-                                            class="d-block w-100 h-50" alt="VC Polarized Hexagon">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC9"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC9"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #1a1a1a; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase Polarized</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">M</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1200</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹2000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(40% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="lenskart-studio"
-                        data-price="2000" data-frame="full-rim" data-size="L" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white overflow-hidden">
-
-                            <div class="position-absolute top-0 start-0 px-2 py-1"
-                                style="background-color: #f15642; color: white; font-size: 0.75rem; font-weight: bold; border-bottom-right-radius: 8px; z-index: 10;">
-                                New Launch
-                            </div>
-
-                            <div class="d-flex justify-content-end align-items-start mb-2" style="margin-top: 20px;">
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunStudio1" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//l/i/lenskart-studio-lk-s19464-shiny-black-sunglasses_244643dsc_0277_11_06_2026.jpg"
-                                            class="d-block w-100 h-50" alt="Lenskart Studio Grey">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunStudio1"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunStudio1"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #4a4a4f; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Lenskart STUDIO</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">L</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹2000</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹3000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(33% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="vincent-chase"
-                        data-price="1200" data-frame="full-rim" data-size="XL" data-gender="unisex">
-                        <div class="product-card position-relative p-3 border rounded bg-white">
-
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded"
-                                    style="font-size: 0.8rem; font-weight: bold;">
-                                    <i class="bi bi-star-fill" style="color: #000042;"></i> 4.85
-                                </span>
-                                <i class="bi bi-suit-heart text-muted fs-5" style="cursor:pointer;"></i>
-                            </div>
-
-                            <div id="carouselSunVC10" class="carousel slide">
-                                <div class="carousel-inner">
-                                    <div class="carousel-item active">
-                                        <img src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//v/i/gold-brown-full-rim-rectangle-square-vincent-chase-the-metal-edit-vc-s13830-c1-polarized-sunglasses_vincent-chase-vc-s13830-c1-suglasses_suglasses_g_4449_2_28july23.jpg"
-                                            class="d-block w-100 h-50" alt="VC Metal Green">
-                                    </div>
-                                </div>
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSunVC10"
-                                    data-bs-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Previous</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselSunVC10"
-                                    data-bs-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"
-                                        style="filter: invert(100%);"></span>
-                                    <span class="visually-hidden">Next</span>
-                                </button>
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
-                                <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Similar</span>
-                                <div>
-                                    <span class="color-swatch rounded-circle d-inline-block border border-dark border-2"
-                                        style="background-color: #2e3d30; width:16px; height:16px;"></span>
-                                    <span class="color-swatch rounded-circle d-inline-block border"
-                                        style="background-color: #2b3346; width:16px; height:16px;"></span>
-                                </div>
-                            </div>
-
-                            <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">Vincent Chase Polarized</h6>
-                            <span
-                                class="size-badge bg-secondary text-white border-secondary px-1 rounded small">XL</span>
-                            <span class="small text-muted">Size</span>
-
-                            <div class="mt-2">
-                                <span class="fw-bold fs-5" style="color: #333368;">₹1200</span>
-                            </div>
-                            <div class="small mb-3">
-                                <span class="text-decoration-line-through text-muted">₹2000</span>
-                                <span class="fw-bold" style="color: #00bac6;">(40% OFF)</span>
-                            </div>
-
-                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
-                            <div class="small fw-bold mt-2" style="color: #000042;">
-                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt=""
-                                        width="17"></span> Use code SINGLE for this price
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
 
             </div>
         </div>
+
+        <!-- ========================================== SIGN IN ========================================== -->
+        <div class="modal fade" id="signInModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0" style="border-radius: 16px; overflow: hidden;">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body px-5 pb-5 pt-2">
+                        <h4 class="fw-bold mb-4" style="color: #000042;">Sign In</h4>
+                        <form id="signInForm">
+                            <div class="mb-4">
+                                <input type="email" class="form-control py-3" id="signInEmail"
+                                    placeholder="Mobile / Email" required style="border-radius: 12px;">
+                            </div>
+                            <div class="mb-4">
+                                <input type="password" class="form-control py-3" id="signInPassword"
+                                    placeholder="Password" required style="border-radius: 12px;">
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="whatsappCheck" checked>
+                                <label class="form-check-label small" for="whatsappCheck">
+                                    Get updates on Whatsapp <i class="bi bi-whatsapp text-success"></i>
+                                </label>
+                            </div>
+
+                            <p class="small text-danger d-none" id="signInError">Invalid email or password.</p>
+
+                            <button type="submit" class="btn w-100 py-3 fw-bold rounded-pill"
+                                style="background-color: #cccccc; color: #000042;">Sign In</button>
+                        </form>
+                        <div class="mt-4 small text-center">
+                            New member? <a href="#" id="switchToSignUp"
+                                class="fw-bold text-decoration-none text-dark border-bottom border-dark">Create an
+                                Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== SIGN UP ========================================== -->
+        <div class="modal fade" id="signUpModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0" style="border-radius: 16px; overflow: hidden;">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="fw-bold ms-3 mt-2" style="color: #000042;">Create an Account</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body px-5 pb-5 pt-3">
+                        <form id="signUpForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control py-2" id="regFirstName" placeholder="First Name*"
+                                    required style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control py-2" id="regLastName" placeholder="Last Name"
+                                    style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control py-2" id="regMobile" placeholder="+91 Mobile*"
+                                    required style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control py-2" id="regEmail" placeholder="Email*"
+                                    required style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-4">
+                                <input type="password" class="form-control py-2" id="regPassword"
+                                    placeholder="Password*" required style="border-radius: 10px;">
+                            </div>
+
+                            <p class="small text-danger d-none" id="signUpError">Email already registered.</p>
+
+                            <p class="small text-muted mb-4">By creating this account, you agree to our <a href="#"
+                                    class="text-dark fw-bold">Terms of Service</a> & <a href="#"
+                                    class="text-dark fw-bold">Privacy
+                                    Policy</a>.</p>
+
+                            <button type="submit" class="btn w-100 py-3 fw-bold rounded-pill"
+                                style="background-color: #cccccc; color: #000042;">Create an Account</button>
+                        </form>
+                        <div class="mt-4 small text-center">
+                            Have an account? <a href="#" id="switchToSignIn"
+                                class="fw-bold text-decoration-none text-dark border-bottom border-dark">Sign In</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </main>
 
 
@@ -1761,25 +1207,81 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script src="products.js"></script>
+
     <script>
         $(document).ready(function () {
+            // =============================================== Cards Fetching =================================================
+            const $container = $('#product-container');
 
-            $('.btn').click(function () {
+            const targetCategory = 'sunglasses';
 
+            let filteredProducts = typeof products !== 'undefined' ? products.filter(p => p.category === targetCategory) : [];
+
+            function generateCard(p) {
+                let oldPrice = p.oldPrice || Math.round(p.price * 1.33);
+                let frame = p.frame || (p.keywords && p.keywords.includes('rimless') ? 'rimless' : (p.keywords && p.keywords.includes('half-rim') ? 'half-rim' : 'full-rim'));
+                let size = p.size || 'M';
+                let gender = p.gender || 'unisex';
+                let rating = p.rating || '4.8';
+
+                return `
+                    <div class="col-sm-6 col-md-4 col-xl-4 product-card-wrapper" data-brand="${p.brand}" data-price="${p.price}" data-frame="${frame}" data-size="${size}" data-gender="${gender}">
+                        <div class="product-card position-relative p-3 border rounded bg-white">
+                            
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="rating-badge bg-light text-dark px-2 py-1 rounded" style="font-size: 0.8rem; font-weight: bold;">
+                                    <i class="bi bi-star-fill" style="color: #000042;"></i> ${rating}
+                                </span>
+                                <i class="bi bi-suit-heart text-muted fs-5 cursor-pointer"></i>
+                            </div>
+
+                            <a href="product.html?id=${p.id}" class="text-decoration-none d-block text-dark">
+                                <div class="text-center mb-3">
+                                    <img src="${p.image}" class="img-fluid" alt="${p.name}" style="height: 140px; object-fit: contain;">
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3 mt-3">
+                                    <span class="text-muted small"><i class="bi bi-aspect-ratio"></i> View Details</span>
+                                </div>
+                                
+                                <h6 class="fw-bold mb-1 text-truncate" style="color: #333368;">${p.name}</h6>
+                                <span class="size-badge bg-secondary text-white border-secondary px-1 rounded small">${size}</span>
+                                <span class="small text-muted">Size</span>
+                                
+                                <div class="mt-2">
+                                    <span class="fw-bold fs-5" style="color: #333368;">₹${p.price}</span>
+                                </div>
+                                <div class="small mb-3">
+                                    <span class="text-decoration-line-through text-muted">₹${oldPrice}</span>
+                                    <span class="fw-bold" style="color: #00bac6;">(25% OFF)</span>
+                                </div>
+                            </a>
+
+                            <hr class="my-2 border-dashed" style="border-top: 1px dashed #ccc;">
+                            <div class="small fw-bold mt-2" style="color: #000042;">
+                                <span><img src="https://static5.lenskart.com/media/uploads/Icon-blue.png" alt="" width="17"></span> Use code SINGLE for this price
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            if (filteredProducts.length > 0) {
+                filteredProducts.forEach(p => {
+                    $container.append(generateCard(p));
+                });
+                $('h5 span.text-muted').text(filteredProducts.length + ' Items');
+            }
+
+            // ========================================== SIDEBAR FILTERING  ==========================================
+            $('.apply-filters-btn').click(function () {
                 $('.product-card-wrapper').show();
 
-                let activeFilters = {
-                    brand: [],
-                    frame: [],
-                    price: [],
-                    size: [],
-                    gender: []
-                };
+                let activeFilters = { brand: [], frame: [], price: [], size: [], gender: [] };
 
                 $('.filter-checkbox:checked').each(function () {
                     let filterType = $(this).data('filter-type');
                     let filterValue = $(this).val();
-
                     if (activeFilters[filterType]) {
                         activeFilters[filterType].push(filterValue);
                     }
@@ -1787,36 +1289,26 @@
 
                 $('.product-card-wrapper').each(function () {
                     let $card = $(this);
-                    let showCard = true; 
+                    let showCard = true;
 
                     if (activeFilters.brand.length > 0) {
                         let cardBrand = $card.data('brand');
-                        if (!activeFilters.brand.includes(cardBrand)) {
-                            showCard = false;
-                        }
+                        if (!activeFilters.brand.includes(cardBrand)) showCard = false;
                     }
 
-                    
                     if (activeFilters.frame.length > 0 && showCard) {
                         let cardFrame = $card.data('frame');
-                        if (!activeFilters.frame.includes(cardFrame)) {
-                            showCard = false;
-                        }
+                        if (!activeFilters.frame.includes(cardFrame)) showCard = false;
                     }
 
-                   
                     if (activeFilters.gender.length > 0 && showCard) {
                         let cardGender = $card.data('gender');
-                        if (!activeFilters.gender.includes(cardGender)) {
-                            showCard = false;
-                        }
+                        if (!activeFilters.gender.includes(cardGender)) showCard = false;
                     }
 
                     if (activeFilters.size.length > 0 && showCard) {
                         let cardSize = $card.data('size');
-                        if (!activeFilters.size.includes(cardSize)) {
-                            showCard = false;
-                        }
+                        if (!activeFilters.size.includes(cardSize)) showCard = false;
                     }
 
                     if (activeFilters.price.length > 0 && showCard) {
@@ -1828,15 +1320,10 @@
                                 if (cardPrice >= 5000) priceMatch = true;
                             } else {
                                 let bounds = range.split('-');
-                                let min = parseInt(bounds[0]);
-                                let max = parseInt(bounds[1]);
-                                if (cardPrice >= min && cardPrice <= max) priceMatch = true;
+                                if (cardPrice >= parseInt(bounds[0]) && cardPrice <= parseInt(bounds[1])) priceMatch = true;
                             }
                         });
-
-                        if (!priceMatch) {
-                            showCard = false;
-                        }
+                        if (!priceMatch) showCard = false;
                     }
 
                     if (showCard) {
@@ -1847,26 +1334,182 @@
                 });
 
                 let visibleCount = $('.product-card-wrapper:visible').length;
-                $('h4 .text-muted').text(visibleCount + ' Items');
+                $('#items-count').text(visibleCount + ' Items');
             });
 
+            // Sorting
             $('.form-select').change(function () {
                 let sortOption = $(this).val();
-                let $container = $('#product-container');
                 let $cards = $container.children('.product-card-wrapper');
 
                 if (sortOption === "Price: Low to High") {
-                    $cards.sort(function (a, b) {
-                        return parseInt($(a).data('price')) - parseInt($(b).data('price'));
-                    });
+                    $cards.sort((a, b) => parseInt($(a).data('price')) - parseInt($(b).data('price')));
                 }
                 else if (sortOption === "Price: High to Low") {
-                    $cards.sort(function (a, b) {
-                        return parseInt($(b).data('price')) - parseInt($(a).data('price'));
-                    });
+                    $cards.sort((a, b) => parseInt($(b).data('price')) - parseInt($(a).data('price')));
                 }
 
                 $cards.detach().appendTo($container);
+            });
+
+            // ========================================== SEARCH BAR ==========================================
+            const $searchInput = $('#search-input');
+            const $searchDropdown = $('#search-dropdown');
+            const $searchForm = $('#search-form');
+
+            $searchInput.on('keyup focus', function () {
+                let query = $(this).val().toLowerCase().trim();
+
+                if (query.length < 2) {
+                    $searchDropdown.hide();
+                    return;
+                }
+
+                let matches = products.filter(product => {
+                    let inName = product.name.toLowerCase().includes(query);
+                    let inBrand = product.brand.toLowerCase().includes(query);
+                    let inKeywords = product.keywords.some(kw => kw.toLowerCase().includes(query));
+                    return inName || inBrand || inKeywords;
+                });
+
+                $searchDropdown.empty();
+
+                if (matches.length > 0) {
+                    let topMatches = matches.slice(0, 4);
+
+                    topMatches.forEach(match => {
+                        let html = `
+                            <a href="product.html?id=${match.id}" class="search-result-item">
+                                <img src="${match.image}" class="search-result-img" alt="${match.name}">
+                                <div class="search-result-details">
+                                    <h6 class="text-truncate" style="max-width: 200px;">${match.name}</h6>
+                                    <p>₹${match.price}</p>
+                                </div>
+                            </a>
+                        `;
+                        $searchDropdown.append(html);
+                    });
+
+                    $searchDropdown.append(`
+            <a href="search.html?q=${encodeURIComponent(query)}" class="search-see-all">
+                See all results for "${query}"
+            </a>
+        `);
+
+                    $searchDropdown.show();
+                } else {
+                    $searchDropdown.html('<div class="p-3 text-muted small text-center">No products found</div>');
+                    $searchDropdown.show();
+                }
+            });
+
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('#search-container').length) {
+                    $searchDropdown.hide();
+                }
+            });
+
+            $searchForm.on('submit', function (e) {
+                e.preventDefault(); 
+                let query = $searchInput.val().trim();
+                if (query.length > 0) {
+                    window.location.href = 'search.html?q=' + encodeURIComponent(query);
+                }
+            });
+
+            $('#switchToSignUp').click(function (e) {
+                e.preventDefault();
+                $('#signInModal').modal('hide');
+                setTimeout(() => { $('#signUpModal').modal('show'); }, 400); 
+            });
+
+            $('#switchToSignIn').click(function (e) {
+                e.preventDefault();
+                $('#signUpModal').modal('hide');
+                setTimeout(() => { $('#signInModal').modal('show'); }, 400);
+            });
+
+
+            // ========================================== AUTHENTICATION ==========================================
+            function checkLoginState() {
+                let activeUser = JSON.parse(localStorage.Item('lenskartActiveUser'));
+                if (activeUser) {
+                    $('#nav-auth-link').hide();
+                    $('#nav-logout-link').show();
+
+                    if ($('#btn-add-to-cart').length) {
+                        $('#btn-add-to-cart').prop('disabled', false).text('Add to Cart').css({ 'background-color': '#000042', 'color': '#ffffff' });
+                    }
+                } else {
+                    $('#nav-auth-link').show();
+                    $('#nav-logout-link').hide();
+                    if ($('#btn-add-to-cart').length) {
+                        $('#btn-add-to-cart').prop('disabled', true).text('Sign in to buy').css({ 'background-color': '#cccccc', 'color': '#666666' });
+                    }
+                }
+            }
+            checkLoginState(); 
+
+            // ========================================== Cart Icon ==========================================
+            $('.cart-nav-link').click(function (e) {
+                let activeUser = JSON.parse(localStorage.getItem('lenskartActiveUser'));
+
+                if (!activeUser) {
+                    e.preventDefault();
+                    $('#signInModal').modal('show');
+                }
+            });
+
+            $('#signUpForm').submit(function (e) {
+                e.preventDefault();
+                let userObj = {
+                    firstName: $('#regFirstName').val(),
+                    lastName: $('#regLastName').val(),
+                    mobile: $('#regMobile').val(),
+                    email: $('#regEmail').val().toLowerCase(),
+                    password: $('#regPassword').val()
+                };
+                let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
+                let userExists = usersDB.find(u => u.email === userObj.email);
+
+                if (userExists) {
+                    $('#signUpError').removeClass('d-none');
+                } else {
+                    $('#signUpError').addClass('d-none');
+                    usersDB.push(userObj);
+                    localStorage.setItem('lenskartUsersDB', JSON.stringify(usersDB));
+                    localStorage.setItem('lenskartActiveUser', JSON.stringify(userObj));
+                    $('#signUpModal').modal('hide');
+                    this.reset();
+                    checkLoginState();
+                    alert("Account created successfully!");
+                }
+            });
+
+            $('#signInForm').submit(function (e) {
+                e.preventDefault();
+                let email = $('#signInEmail').val().toLowerCase();
+                let password = $('#signInPassword').val();
+                let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
+                let validUser = usersDB.find(u => u.email === email && u.password === password);
+
+                if (validUser) {
+                    $('#signInError').addClass('d-none');
+                    localStorage.setItem('lenskartActiveUser', JSON.stringify(validUser));
+
+                    $('#signInModal').modal('hide');
+                    this.reset();
+                    checkLoginState();
+                } else {
+                    $('#signInError').removeClass('d-none');
+                }
+            });
+
+            $('#nav-logout-link').click(function (e) {
+                e.preventDefault();
+                localStorage.removeItem('lenskartActiveUser'); 
+                checkLoginState(); // Reset UI
+                alert("You have been signed out.");
             });
 
         });

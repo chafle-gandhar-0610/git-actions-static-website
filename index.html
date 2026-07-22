@@ -7,6 +7,7 @@
   <title>Lenskart Home</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
   <style>
     * {
@@ -20,10 +21,65 @@
       background-color: #ffffff;
     }
 
-    .navbar {
-      position: absolute;
+    /* ======================================== TOP UTILITY BAR ======================================================= */
+    .top-utility-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #eaeaea;
+      font-size: 0.75rem;
+      padding: 6px 0;
     }
 
+    .utility-links {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .utility-links li {
+      position: relative;
+      padding: 0 10px;
+    }
+
+    .utility-links li:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 12px;
+      width: 1px;
+      background-color: #ccc;
+    }
+
+    .utility-links a {
+      color: #000042;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s;
+    }
+
+    .utility-links a:hover {
+      opacity: 0.7;
+    }
+
+    .contact-number {
+      color: #000042;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .contact-number i {
+      margin-right: 6px;
+      font-size: 1rem;
+    }
+
+    /* ========================================= NAVBAR ============================================================================ */
     .mega-menu {
       position: absolute;
       left: 0;
@@ -72,6 +128,82 @@
       color: #333;
     }
 
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ============================================= SEARCH DROPDOWN ================================================================== */
+    .search-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 15px;
+      /* Aligns with the px-3 padding */
+      width: 300px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      display: none;
+      /* Hidden by default */
+      z-index: 1060;
+      /* Higher than the mega menu */
+      overflow: hidden;
+      border: 1px solid #eaeaea;
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+      border-bottom: 1px solid #f5f5f5;
+      transition: background 0.2s;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background-color: #f8f9fa;
+    }
+
+    .search-result-img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      margin-right: 12px;
+    }
+
+    .search-result-details h6 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #000042;
+    }
+
+    .search-result-details p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    .search-see-all {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #00bac6;
+      background: #fdfdfd;
+      text-decoration: none;
+    }
+
+    .search-see-all:hover {
+      text-decoration: underline;
+      color: #008b94;
+    }
+
     /* =============================================TOP CATEGORIES======================================================= */
     .category-item {
       position: relative;
@@ -87,9 +219,14 @@
       transition: transform 0.2s ease;
     }
 
-    .category-card img {
+    .category-item img {
       width: 100%;
       height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .category-item:hover>img {
+      transform: scale(1.05);
     }
 
     .category-dropdown {
@@ -124,6 +261,10 @@
       transition: background-color 0.2s;
     }
 
+    .shape-item:hover {
+      background-color: #f9f9f9;
+    }
+
     .shape-item img {
       width: 50px;
       margin-right: 15px;
@@ -136,7 +277,15 @@
       gap: 1.5rem;
       padding-bottom: 15px;
       scroll-behavior: smooth;
+    }
 
+    .perfect-shape-container .card img {
+      transition: transform 0.3s ease;
+      border-radius: 12px;
+    }
+
+    .perfect-shape-container .card:hover img {
+      transform: scale(1.03);
     }
 
     /* ==============================================================TRENDING================================================ */
@@ -156,17 +305,21 @@
       overflow: hidden;
       position: relative;
       display: block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
     .trending-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.4s ease;
+    }
+
+    .trending-card:hover img {
+      transform: scale(1.08);
     }
 
     /* ======================================================NearBy Stores & Services========================================================== */
-
     .service-card {
       flex: 0 0 auto;
       width: 300px;
@@ -175,13 +328,18 @@
       overflow: hidden;
       position: relative;
       display: block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
     .service-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover img {
+      transform: scale(1.05);
     }
 
     /* =====================================================OUR BRANDS======================================================================= */
@@ -196,6 +354,11 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
+    .brand-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
     .brand-card img {
       width: 100%;
       height: 260px;
@@ -203,7 +366,6 @@
     }
 
     /* =================================================== PREMIUM EYEWEAR SECTION ================================================================= */
-
     .premium-card {
       position: relative;
       display: block;
@@ -213,6 +375,10 @@
       text-decoration: none;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       height: 100%;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-4px);
     }
 
     .premium-card img {
@@ -237,7 +403,6 @@
     }
 
     /* ===================================================== Get Eye Check Up ========================================================== */
-
     .checkup-card {
       flex: 0 0 auto;
       width: 420px;
@@ -253,6 +418,10 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.3s ease;
+    }
+
+    .checkup-card:hover img {
+      transform: scale(1.03);
     }
 
     /* =========================================================FOOTER SECTION===================================================== */
@@ -292,6 +461,11 @@
       transition: opacity 0.2s, text-decoration 0.2s;
     }
 
+    .footer-links a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
     .app-store-badges img {
       height: 40px;
       margin-right: 10px;
@@ -313,18 +487,82 @@
       font-weight: 500;
     }
 
-    .social-icons a {
-      color: #ffffff;
-      font-size: 1.3rem;
-      margin-left: 20px;
-      transition: opacity 0.2s;
+    /* ========================================================== ACCOUNT DROPDOWN ================================================ */
+    .account-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      /* Aligns to the right side of the icon */
+      width: 220px;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      display: none;
+      /* Hidden by default */
+      z-index: 1060;
+      padding: 10px 0;
+      border: 1px solid #eaeaea;
+    }
+
+    .account-dropdown-container:hover .account-dropdown-menu {
+      display: block;
+    }
+
+    .account-item {
+      display: block;
+      padding: 12px 20px;
+      color: #000042;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .account-item:hover {
+      background-color: #f8f9fa;
+    }
+
+    /* Make inputs look like Lenskart */
+    .modal-content input.form-control {
+      background-color: #ffffff;
+      border: 1px solid #d3d3d3;
+    }
+
+    .modal-content input.form-control:focus {
+      box-shadow: none;
+      border-color: #000042;
     }
   </style>
 </head>
 
 <body>
+
+  <!-- ========================================================= TOP UTILITY BAR =================================================== -->
+  <div class="top-utility-bar d-none d-lg-block sticky-top">
+    <div class="container-fluid px-4">
+      <div class="d-flex justify-content-between align-items-center">
+
+        <ul class="utility-links">
+          <li class="ps-0"><a href="#">Corporate</a></li>
+          <li><a href="#">StoreLocator</a></li>
+          <li><a href="#">Singapore</a></li>
+          <li><a href="#">UAE</a></li>
+          <li><a href="#">John Jacobs</a></li>
+          <li><a href="#">Aqualens</a></li>
+          <li><a href="#">Cobrowsing</a></li>
+          <li><a href="#">Engineering Blog</a></li>
+          <li><a href="#">Partner With Us</a></li>
+        </ul>
+
+        <div>
+          <img src="https://static.lenskart.com/media/desktop/img/DesignStudioIcons/toll_phone.png" width="100" alt="">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- ====================================================================== Nav Bar========================================= -->
-  <nav class="navbar navbar-expand-lg shadow-sm sticky-top" stype style="background-color: #000000cc;">
+  <nav class="navbar navbar-expand-lg shadow-sm sticky-top" style="background-color: #000000cc; top: 37px;">
     <div class="container-fluid">
       <!-- =================================================== LOGO ======================================================== -->
       <a class="navbar-brand" href="index.html">
@@ -830,11 +1068,12 @@
             </div>
           </li>
 
-          <li class="nav-item py-2 px-3">
-            <form class="d-flex" role="search">
-              <input class="form-control me-1" type="search" placeholder="Search" aria-label="Search"
-                style="width: 300px; height: 40px; background-color: #000000bd; color: #fff;" />
+          <li class="nav-item py-2 px-3 position-relative" id="search-container">
+            <form class="d-flex" role="search" id="search-form">
+              <input class="form-control me-1" id="search-input" type="search" placeholder="What are you looking for?"
+                autocomplete="off" style="width: 300px; height: 40px; background-color: #F7F7F9; color: #000042;" />
             </form>
+            <div id="search-dropdown" class="search-dropdown-menu shadow-sm"></div>
           </li>
 
           <li class="nav-item py-2 px-3">
@@ -844,17 +1083,28 @@
           </li>
 
           <li class="nav-item py-2 px-3">
-            <a href="#">
+            <a href="cart.html" class="cart-nav-link">
               <img src="https://assets.lenskart.com/images/2026/01/15/local_mall-1.svg" alt="Heart" width="30"
                 height="30">
             </a>
           </li>
 
-          <li class="nav-item py-2 px-3">
-            <a href="#">
-              <img src="https://assets.lenskart.com/images/2026/01/15/Account-Icon.svg" alt="Heart" width="30"
+          <!-- ========================================== ACCOUNT DROPDOWN ======================================================= -->
+          <li class="nav-item py-2 px-3 position-relative account-dropdown-container">
+            <a href="#" class="text-decoration-none d-flex align-items-center" id="account-icon-link">
+              <img src="https://assets.lenskart.com/images/2026/01/15/Account-Icon.svg" alt="Account" width="30"
                 height="30">
             </a>
+
+            <div class="account-dropdown-menu shadow-sm">
+              <a href="#" class="account-item fw-bold" id="nav-auth-link" data-bs-toggle="modal"
+                data-bs-target="#signInModal">Sign in/Sign up</a>
+              <a href="#" class="account-item">Track Order</a>
+              <a href="#" class="account-item">Locate a store</a>
+              <a href="hto.html" class="account-item">Try @ Home</a>
+              <a href="#" class="account-item text-danger fw-bold" id="nav-logout-link" style="display: none;">Sign
+                Out</a>
+            </div>
           </li>
 
         </ul>
@@ -862,6 +1112,7 @@
     </div>
   </nav>
 
+  <!-- ============================================================== Carousel=================================================== -->
   <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
     <div class="carousel-indicators">
       <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
@@ -903,7 +1154,7 @@
     </button>
   </div>
 
-  <main class="container mt-4">
+  <main class="container mt-5">
     <!-- ================================================================Top Categories============================================================= -->
     <section id="shop-by-category" class="mb-5">
       <h3 class="mb-4 fw-bold" style="color: #000042;">Top Categories</h3>
@@ -1050,48 +1301,34 @@
 
   <img src="https://static5.lenskart.com/media/uploads/desktop-flr-banner-1612.png" alt="" style="width: 100%;">
 
-  <main class="container mt-4">
+  <main class="container mt-5">
 
     <!-- ============================================================Get the perfect shape - Eyeglasses============================== -->
     <section id="perfect-shape" class="mb-5 pt-4">
       <h3 class="mb-4 fw-bold" style="color: #000042;">Get the perfect shape - Eyeglasses</h3>
 
-      <div class="perfect-shape-container">
+      <div class="perfect-shape-container hide-scrollbar">
 
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Rectangledesktop-18-12.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Cateyedesktop-18-12.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Aviatordesktop-18-12.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Geometricdesktop-18-12.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Rounddesktop-18-12.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Clubmasterdesktop-18-12.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/square-desktop-060126.png" alt="Rectangle">
-
         </a>
 
       </div>
@@ -1101,7 +1338,7 @@
     <section id="trending-section" class="mb-5 pt-4">
       <h3 class="mb-4 fw-bold" style="color: #000042;">#Trending at Lenskart</h3>
 
-      <div class="trending-scroll-container ">
+      <div class="trending-scroll-container hide-scrollbar" id="auto-scroll-trending-1">
 
         <a href="#" class="trending-card">
           <img src="https://static5.lenskart.com/media/uploads/Trending-Thumbnail_(1).30may6002jpg.jpg"
@@ -1179,42 +1416,28 @@
     <section id="perfect-shape" class="mb-5 pt-4">
       <h3 class="mb-4 fw-bold" style="color: #000042;">Get the perfect shape - Sunglasses</h3>
 
-      <div class="perfect-shape-container">
+      <div class="perfect-shape-container hide-scrollbar">
 
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Aviator-IN-desktop-060126.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Round-IN-desktop-060126.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Rectangle-IN-desktop-060126.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/cat-eye-IN-desktop-060126.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Geometric-IN-desktop-060126.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/Clubmaster-IN-desktop-060126.png" alt="Rectangle">
-
         </a>
         <a href="#" class="card" style="border: none; width: 40rem;">
-
           <img src="https://static5.lenskart.com/media/uploads/square-IN-desktop-060126.png" alt="Rectangle">
-
         </a>
 
       </div>
@@ -1224,7 +1447,7 @@
     <section id="trending-section" class="mb-5 pt-4">
       <h3 class="mb-4 fw-bold" style="color: #000042;">NearBy Stores & Services</h3>
 
-      <div class="trending-scroll-container ">
+      <div class="trending-scroll-container hide-scrollbar" id="auto-scroll-trending-2">
 
         <a href="#" class="service-card">
           <img src="https://static5.lenskart.com/media/uploads/visit-store-IN-desktop-060126.png"
@@ -1301,7 +1524,7 @@
     style="width: 100%;">
   <img src="https://static5.lenskart.com/media/uploads/meller-stip-desktop-220126118.png" alt="" style="width: 100%;">
 
-  <main class="container mt-4">
+  <main class="container mt-5">
 
     <!-- ========================================================Our Brands ================================================= -->
     <section id="our-brands" class="mb-5 pt-4">
@@ -1360,13 +1583,6 @@
         <div class="col-12 col-lg-6">
           <a href="#" class="premium-card large-card">
             <img src="https://static5.lenskart.com/media/uploads/meller-premium-mp-2201.png" alt="Meller">
-            <div class="premium-overlay">
-              <div>
-                <h4 class="fw-bold mb-1 letter-spacing-1">MELLER</h4>
-                <p class="mb-0 opacity-75">Made in Spain</p>
-              </div>
-              <div class="btn-circle"><i class="bi bi-arrow-right"></i></div>
-            </div>
           </a>
         </div>
 
@@ -1406,10 +1622,10 @@
     </section>
 
     <!--============================================================ Get Free Eye Check Up ========================================== -->
-    <section id="trending-section" class="mb-5 pt-4">
+    <section id="free-eye-checkup" class="mb-5 pt-4">
       <h3 class="mb-4 fw-bold" style="color: #000042;">Get Free Eye Check Up</h3>
 
-      <div class="trending-scroll-container">
+      <div class="trending-scroll-container hide-scrollbar">
 
         <a href="#" class="checkup-card">
           <img src="https://static5.lenskart.com/media/uploads/Store-Eye-Test-5X6desktop-18-12.png"
@@ -1435,6 +1651,7 @@
   <img src="https://static5.lenskart.com/media/uploads/do-more-be-more-070126.png" alt="" style="width: 100%;">
 
 
+  <!-- =========================================================FOOTER SECTION===================================================== -->
   <footer class="lenskart-footer mt-5">
     <div class="container">
 
@@ -1484,31 +1701,316 @@
             <img src="https://static.lenskart.com/media/desktop/img/play-store.svg" alt="Get it on Google Play">
             <img src="https://static.lenskart.com/media/desktop/img/app-store.svg" alt="Download on the App Store">
           </div>
-          <p class="small mt-2 opacity-75 text-center">Download Lenskart App to buy<br>Eyeglasses, Sunglasses and Contact Lenses</p>
+          <p class="small mt-2 opacity-75 text-center text-md-end">Download Lenskart App to buy<br>Eyeglasses,
+            Sunglasses and Contact Lenses</p>
         </div>
       </div>
 
       <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
-
         <div class="footer-bottom-links mb-3 mb-md-0">
           <a href="#">T & C</a>
           <a href="#">Privacy</a>
           <a href="#">Disclaimer</a>
           <a href="#">Cookie Settings</a>
         </div>
-
-
       </div>
 
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- ========================================================== SIGN IN ========================================== -->
+  <div class="modal fade" id="signInModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header border-0 pb-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-5 pb-5 pt-2">
+          <h4 class="fw-bold mb-4" style="color: #000042;">Sign In</h4>
+          <form id="signInForm">
+            <div class="mb-4">
+              <input type="email" class="form-control py-3" id="signInEmail" placeholder="Mobile / Email" required
+                style="border-radius: 12px;">
+            </div>
+            <div class="mb-4">
+              <input type="password" class="form-control py-3" id="signInPassword" placeholder="Password" required
+                style="border-radius: 12px;">
+            </div>
 
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="whatsappCheck" checked>
+              <label class="form-check-label small" for="whatsappCheck">
+                Get updates on Whatsapp <i class="bi bi-whatsapp text-success"></i>
+              </label>
+            </div>
+
+            <p class="small text-danger d-none" id="signInError">Invalid email or password.</p>
+
+            <button type="submit" class="btn w-100 py-3 fw-bold rounded-pill"
+              style="background-color: #cccccc; color: #000042;">Sign In</button>
+          </form>
+          <div class="mt-4 small text-center">
+            New member? <a href="#" id="switchToSignUp"
+              class="fw-bold text-decoration-none text-dark border-bottom border-dark">Create an Account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================= SIGN UP MODAL ==================================================================== -->
+  <div class="modal fade" id="signUpModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header border-0 pb-0">
+          <h4 class="fw-bold ms-3 mt-2" style="color: #000042;">Create an Account</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-5 pb-5 pt-3">
+          <form id="signUpForm">
+            <div class="mb-3">
+              <input type="text" class="form-control py-2" id="regFirstName" placeholder="First Name*" required
+                style="border-radius: 10px;">
+            </div>
+            <div class="mb-3">
+              <input type="text" class="form-control py-2" id="regLastName" placeholder="Last Name"
+                style="border-radius: 10px;">
+            </div>
+            <div class="mb-3">
+              <input type="tel" class="form-control py-2" id="regMobile" placeholder="+91 Mobile*" required
+                style="border-radius: 10px;">
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control py-2" id="regEmail" placeholder="Email*" required
+                style="border-radius: 10px;">
+            </div>
+            <div class="mb-4">
+              <input type="password" class="form-control py-2" id="regPassword" placeholder="Password*" required
+                style="border-radius: 10px;">
+            </div>
+
+            <p class="small text-danger d-none" id="signUpError">Email already registered.</p>
+
+            <p class="small text-muted mb-4">By creating this account, you agree to our <a href="#"
+                class="text-dark fw-bold">Terms of Service</a> & <a href="#" class="text-dark fw-bold">Privacy
+                Policy</a>.</p>
+
+            <button type="submit" class="btn w-100 py-3 fw-bold rounded-pill"
+              style="background-color: #cccccc; color: #000042;">Create an Account</button>
+          </form>
+          <div class="mt-4 small text-center">
+            Have an account? <a href="#" id="switchToSignIn"
+              class="fw-bold text-decoration-none text-dark border-bottom border-dark">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script>
+  <script src="products.js"></script>
 
+  <script>
+    $(document).ready(function () {
+
+      // ========================================== AUTO-SCROLL LOGIC FOR TRENDING CAROUSELS ==========================================
+      function startAutoScroll(selector) {
+        let $container = $(selector);
+
+        if ($container.length === 0) return;
+
+        let scrollAmount = 300;
+
+        setInterval(function () {
+          let currentScroll = $container.scrollLeft();
+          let maxScroll = $container[0].scrollWidth - $container[0].clientWidth;
+
+          if (currentScroll >= maxScroll - 10) {
+            $container.scrollLeft(0);
+          } else {
+            $container.scrollLeft(currentScroll + scrollAmount);
+          }
+        }, 3000);
+      }
+
+      startAutoScroll('#auto-scroll-trending-1');
+      startAutoScroll('#auto-scroll-trending-2');
+
+      // ========================================================= SMART SEARCH BAR LOGIC ==========================================
+      const $searchInput = $('#search-input');
+      const $searchDropdown = $('#search-dropdown');
+      const $searchForm = $('#search-form');
+
+      $searchInput.on('keyup focus', function () {
+        let query = $(this).val().toLowerCase().trim();
+
+        if (query.length < 2) {
+          $searchDropdown.hide();
+          return;
+        }
+
+        let matches = products.filter(product => {
+          let inName = product.name.toLowerCase().includes(query);
+          let inBrand = product.brand.toLowerCase().includes(query);
+          let inKeywords = product.keywords.some(kw => kw.toLowerCase().includes(query));
+          return inName || inBrand || inKeywords;
+        });
+
+        $searchDropdown.empty();
+
+        if (matches.length > 0) {
+          let topMatches = matches.slice(0, 4);
+
+          topMatches.forEach(match => {
+            let html = `
+                <a href="product.html?id=${match.id}" class="search-result-item">
+                    <img src="${match.image}" class="search-result-img" alt="${match.name}">
+                    <div class="search-result-details">
+                        <h6 class="text-truncate" style="max-width: 200px;">${match.name}</h6>
+                        <p>₹${match.price}</p>
+                    </div>
+                </a>
+            `;
+            $searchDropdown.append(html);
+          });
+
+          $searchDropdown.append(`
+            <a href="search.html?q=${encodeURIComponent(query)}" class="search-see-all">
+                See all results for "${query}"
+            </a>
+        `);
+
+          $searchDropdown.show();
+        } else {
+          $searchDropdown.html('<div class="p-3 text-muted small text-center">No products found</div>');
+          $searchDropdown.show();
+        }
+      });
+
+      $(document).on('click', function (e) {
+        if (!$(e.target).closest('#search-container').length) {
+          $searchDropdown.hide();
+        }
+      });
+
+      $searchForm.on('submit', function (e) {
+        e.preventDefault(); // Stop the default page reload
+        let query = $searchInput.val().trim();
+        if (query.length > 0) {
+          window.location.href = 'search.html?q=' + encodeURIComponent(query);
+        }
+      });
+
+      $('#switchToSignUp').click(function (e) {
+        e.preventDefault();
+        $('#signInModal').modal('hide'); // Hide Login
+        setTimeout(() => { $('#signUpModal').modal('show'); }, 400); // Show Register
+      });
+
+      $('#switchToSignIn').click(function (e) {
+        e.preventDefault();
+        $('#signUpModal').modal('hide'); // Hide Register
+        setTimeout(() => { $('#signInModal').modal('show'); }, 400); // Show Login
+      });
+
+
+      // ========================================================== AUTHENTICATION LOGIC ==============================================
+
+      function checkLoginState() {
+        let activeUser = JSON.parse(localStorage.getItem('lenskartActiveUser'));
+        if (activeUser) {
+          $('#nav-auth-link').hide();
+          $('#nav-logout-link').show();
+          $('#nav-user-greeting').text('Hi, ' + activeUser.firstName).show();
+
+          if ($('#btn-add-to-cart').length) {
+            $('#btn-add-to-cart').prop('disabled', false).text('Add to Cart').css({ 'background-color': '#000042', 'color': '#ffffff' });
+          }
+        } else {
+          $('#nav-auth-link').show();
+          $('#nav-logout-link').hide();
+          $('#nav-user-greeting').hide();
+
+          if ($('#btn-add-to-cart').length) {
+            $('#btn-add-to-cart').prop('disabled', true).text('Sign in to buy').css({ 'background-color': '#cccccc', 'color': '#666666' });
+          }
+        }
+      }
+      checkLoginState(); 
+
+      // ================================================ Cart Icon ==================================================================
+      $('.cart-nav-link').click(function (e) {
+        let activeUser = JSON.parse(localStorage.getItem('lenskartActiveUser'));
+
+        if (!activeUser) {
+          e.preventDefault();
+          $('#signInModal').modal('show');
+        }
+      });
+
+      $('#signUpForm').submit(function (e) {
+        e.preventDefault();
+
+        let userObj = {
+          firstName: $('#regFirstName').val(),
+          lastName: $('#regLastName').val(),
+          mobile: $('#regMobile').val(),
+          email: $('#regEmail').val().toLowerCase(),
+          password: $('#regPassword').val()
+        };
+
+        let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
+
+        let userExists = usersDB.find(u => u.email === userObj.email);
+
+        if (userExists) {
+          $('#signUpError').removeClass('d-none');
+        } else {
+          $('#signUpError').addClass('d-none');
+          usersDB.push(userObj);
+          localStorage.setItem('lenskartUsersDB', JSON.stringify(usersDB));
+
+          localStorage.setItem('lenskartActiveUser', JSON.stringify(userObj));
+
+          $('#signUpModal').modal('hide');
+          this.reset();
+          checkLoginState();
+          alert("Account created successfully!");
+        }
+      });
+
+      $('#signInForm').submit(function (e) {
+        e.preventDefault();
+
+        let email = $('#signInEmail').val().toLowerCase();
+        let password = $('#signInPassword').val();
+
+        let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
+
+        let validUser = usersDB.find(u => u.email === email && u.password === password);
+
+        if (validUser) {
+          $('#signInError').addClass('d-none');
+          localStorage.setItem('lenskartActiveUser', JSON.stringify(validUser));
+
+          $('#signInModal').modal('hide');
+          this.reset();
+          checkLoginState();
+        } else {
+          $('#signInError').removeClass('d-none');
+        }
+      });
+
+      $('#nav-logout-link').click(function (e) {
+        e.preventDefault();
+        localStorage.removeItem('lenskartActiveUser'); 
+        checkLoginState(); 
+        alert("You have been signed out.");
+      });
+
+    });
   </script>
 
 </body>

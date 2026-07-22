@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f7f7f7;
+        }
+        .text-navy { color: #000042; }
+        .bg-navy { background-color: #000042; }
+        .cursor-pointer { cursor: pointer; }
+        .checkout-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            padding: 15px 40px;
+        }
+        .cart-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item-img-container {
+            width: 180px;
+            min-width: 180px;
+            position: relative;
+        }
+
+        .border-dashed {
+            border-top: 1px dashed #d1d5db;
+        }
+
+        .action-link {
+            font-size: 0.85rem;
+            color: #000042;
+            font-weight: 700;
+            text-decoration: underline;
+            margin-right: 20px;
+            transition: opacity 0.2s;
+        }
+
+        .action-link:hover { opacity: 0.7; }
+
+        .promo-box {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .promo-box-gold {
+            background-color: #fff8e5; 
+            border: 1px solid #f2e3c6;
+        }
+
+        .btn-checkout {
+            background-color: #000042;
+            color: #ffffff;
+            border-radius: 30px;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: opacity 0.2s;
+            border: none;
+        }
+
+        .btn-checkout:hover { opacity: 0.9; }
+
+        .empty-cart-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="checkout-header d-flex justify-content-between align-items-center">
+        <a href="index.html">
+            <img src="data:image/png;base64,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" alt="Lenskart" height="32">
+        </a>
+        <div class="text-end text-navy">
+            <div class="small fw-bold text-success mb-1" style="font-size: 0.8rem;"><i class="bi bi-shield-check"></i> 100% safe</div>
+            <div class="fw-bold fs-5"><i class="bi bi-telephone-fill me-1"></i>99998 99998</div>
+        </div>
+    </header>
+
+    <div id="empty-cart-container" class="container text-center empty-cart-wrapper" style="display: none;">
+        <h3 class="text-navy fw-normal mb-5">Your shopping cart is empty ! !</h3>
+        <a href="index.html" class="btn btn-checkout px-5 text-decoration-none" style="width: auto; padding: 12px 40px;">Continue Shopping</a>
+    </div>
+
+    <main id="cart-main-container" class="container mt-5 mb-5" style="display: none;">
+        <div class="row">
+            
+            <div class="col-12 col-lg-8 pe-lg-5">
+                <h4 id="cart-count-header" class="text-navy fw-normal mb-4">Cart (0 items)</h4>
+                
+                <div id="cart-items-container"></div>
+            </div>
+
+            <div class="col-12 col-lg-4 mt-5 mt-lg-0">
+                <h4 class="text-navy fw-normal mb-4">Bill Details</h4>
+
+                <div class="cart-card p-4">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-dark">Total item price <i class="bi bi-caret-down-fill ms-1" style="font-size: 0.7rem;"></i></span>
+                        <span id="bill-total-item-price" class="text-dark">₹0</span>
+                    </div>
+                    <hr class="border-dashed my-3">
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-bold text-navy fs-5">Total payable</span>
+                        <span id="bill-total-payable" class="fw-bold text-navy fs-5">₹0</span>
+                    </div>
+                </div>
+
+                <div class="promo-box promo-box-gold">
+                    <div>
+                        <h6 class="fw-bold text-navy mb-1" style="font-size: 0.95rem;">Add Gold Max Membership and</h6>
+                        <p class="small text-muted mb-3" style="font-size: 0.8rem;">Avail Buy 1 Get 1 Free + 10% Cashback</p>
+                        <span class="fw-bold text-navy small">Add Gold</span>
+                    </div>
+                    <div class="border rounded-circle border-dark d-flex align-items-center justify-content-center" style="width:30px; height:30px;">
+                        <i class="bi bi-arrow-right text-navy"></i>
+                    </div>
+                </div>
+
+                <div class="promo-box">
+                    <div>
+                        <h6 class="fw-bold text-navy mb-1" style="font-size: 0.95rem;">Apply Coupon</h6>
+                        <p class="small text-muted mb-0" style="font-size: 0.8rem;">Check available offers</p>
+                    </div>
+                    <div class="border rounded-circle border-dark d-flex align-items-center justify-content-center" style="width:30px; height:30px;">
+                        <i class="bi bi-arrow-right text-navy"></i>
+                    </div>
+                </div>
+
+                <div class="promo-box mb-4">
+                    <div>
+                        <h6 class="fw-bold text-navy mb-1" style="font-size: 0.95rem;">Apply Insurance</h6>
+                        <p class="small text-muted mb-0" style="font-size: 0.8rem;">Tap to view your benefits</p>
+                    </div>
+                    <div class="border rounded-circle border-dark d-flex align-items-center justify-content-center" style="width:30px; height:30px;">
+                        <i class="bi bi-arrow-right text-navy"></i>
+                    </div>
+                </div>
+
+                <button class="btn btn-checkout d-flex justify-content-between align-items-center px-4">
+                    <span>Proceed To Checkout</span>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+
+            function renderCart() {
+                let cart = JSON.parse(localStorage.getItem('lenskartCart')) || [];
+                                if (cart.length === 0) {
+                    $('#cart-main-container').hide();
+                    $('#empty-cart-container').fadeIn();
+                    return;
+                }
+                $('#empty-cart-container').hide();
+                $('#cart-main-container').fadeIn();
+
+                let itemsHtml = '';
+                let totalCost = 0;
+                let totalItemsCount = 0;
+
+                cart.forEach((item, index) => {
+                    let itemTotalCost = item.price * item.quantity;
+                    totalCost += itemTotalCost;
+                    totalItemsCount += item.quantity;
+                    let titleStr = item.quantity > 1 ? `${item.name} (x${item.quantity})` : item.name;
+
+                    itemsHtml += `
+                        <div class="cart-card d-flex flex-column flex-md-row align-items-center align-items-md-start">
+                            
+                            <div class="cart-item-img-container mb-3 mb-md-0 d-flex align-items-center">
+                                <span class="badge position-absolute top-0 start-0 text-dark" style="background-color:#b4e5e0; font-size: 0.6rem; letter-spacing: 0.5px;">POWERED</span>
+                                <img src="${item.image}" class="img-fluid w-100" alt="${item.name}">
+                            </div>
+
+                            <div class="flex-grow-1 ms-md-4 w-100">
+                                <div class="d-flex justify-content-between align-items-start mb-4">
+                                    <h6 class="text-navy mb-0 pe-3 fw-normal" style="line-height: 1.4; font-size: 1.05rem;">${titleStr}</h6>
+                                    <span class="text-navy fs-5" style="white-space: nowrap;">₹${item.price}</span>
+                                </div>
+                                
+                                <hr class="border-dashed my-3">
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+                                    <span class="text-muted small">Final Price</span>
+                                    <span class="fw-bold text-navy fs-5">₹${itemTotalCost}</span>
+                                </div>
+
+                                <div class="mt-2">
+                                    <span class="action-link remove-item cursor-pointer" data-id="${item.id}">Remove</span>
+                                    <span class="action-link repeat-item cursor-pointer" data-id="${item.id}">Repeat</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                $('#cart-items-container').html(itemsHtml);
+                $('#cart-count-header').text(`Cart (${totalItemsCount} items)`);
+                $('#bill-total-item-price').text(`₹${totalCost}`);
+                $('#bill-total-payable').text(`₹${totalCost}`);
+            }
+
+            renderCart();
+
+
+
+            $(document).on('click', '.remove-item', function() {
+                let idToRemove = $(this).data('id');
+                let cart = JSON.parse(localStorage.getItem('lenskartCart')) || [];
+                
+                let updatedCart = cart.filter(item => item.id !== idToRemove);
+                
+                localStorage.setItem('lenskartCart', JSON.stringify(updatedCart));
+                renderCart();
+            });
+
+
+
+            $(document).on('click', '.repeat-item', function() {
+                let idToRepeat = $(this).data('id');
+                let cart = JSON.parse(localStorage.getItem('lenskartCart')) || [];
+                
+                let itemToUpdate = cart.find(item => item.id === idToRepeat);
+                if (itemToUpdate) {
+                    itemToUpdate.quantity += 1;
+                }
+                
+                localStorage.setItem('lenskartCart', JSON.stringify(cart));
+                renderCart();
+            });
+
+        });
+    </script>
+</body>
+</html>

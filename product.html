@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        .bg-navy {
+            background-color: #000042;
+        }
+
+        .text-navy {
+            color: #000042;
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        /* =========================
+       TOP UTILITY BAR
+       ========================= */
+        .top-utility-bar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 0.75rem;
+            padding: 6px 0;
+        }
+
+        .utility-links {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .utility-links li {
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .utility-links li:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 12px;
+            width: 1px;
+            background-color: #ccc;
+        }
+
+        .utility-links a {
+            color: #000042;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: opacity 0.2s;
+        }
+
+        .utility-links a:hover {
+            opacity: 0.7;
+        }
+
+        .contact-number {
+            color: #000042;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .contact-number i {
+            margin-right: 6px;
+            font-size: 1rem;
+        }
+
+        /* =========================
+       NAVBAR & MEGA MENU
+       ========================= */
+        .navbar {
+            /* position: absolute; */
+            z-index: 1040;
+        }
+
+        .mega-menu {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            background-color: #fff;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease-in-out;
+            z-index: 1050;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .nav-item.mega-dropdown:hover .mega-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-item-card {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .menu-item-card:hover {
+            background-color: #f8f9fa;
+        }
+
+        .menu-item-card img {
+            width: 50px;
+            margin-right: 15px;
+        }
+
+        .dropdown-banner-img {
+            width: 100%;
+            height: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .icon-grid-item {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* =========================
+   SEARCH DROPDOWN
+   ========================= */
+        .search-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 15px;
+            /* Aligns with the px-3 padding */
+            width: 300px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            /* Hidden by default */
+            z-index: 1060;
+            /* Higher than the mega menu */
+            overflow: hidden;
+            border: 1px solid #eaeaea;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #f5f5f5;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .search-result-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-right: 12px;
+        }
+
+        .search-result-details h6 {
+            margin: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #000042;
+        }
+
+        .search-result-details p {
+            margin: 0;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .search-see-all {
+            display: block;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #00bac6;
+            background: #fdfdfd;
+            text-decoration: none;
+        }
+
+        .search-see-all:hover {
+            text-decoration: underline;
+            color: #008b94;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* ================================= Product.html ======================================= */
+        /* Sticky Right Column */
+        .sticky-product-details {
+            position: sticky;
+            top: 100px;
+            /* Adjust this to sit right below your navbar */
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+            padding-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        /* Hide scrollbar for sticky column but allow scroll */
+        .sticky-product-details::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sticky-product-details {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Scrollbar for horizontal lists */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #ccc;
+            border-radius: 10px;
+        }
+
+        /* Thumbnail Gallery */
+        .gallery-thumb {
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border 0.2s;
+        }
+
+        .gallery-thumb.active {
+            border: 2px solid #000042;
+            border-radius: 6px;
+        }
+
+        /* Size Circles */
+        .size-circle {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* Button Hover */
+        #btn-add-to-cart:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 12px rgba(0, 0, 66, 0.3);
+        }
+
+        /* =========================
+   ACCOUNT DROPDOWN
+   ========================= */
+        .account-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            /* Aligns to the right side of the icon */
+            width: 220px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            /* Hidden by default */
+            z-index: 1060;
+            padding: 10px 0;
+            border: 1px solid #eaeaea;
+        }
+
+        .account-dropdown-container:hover .account-dropdown-menu {
+            display: block;
+        }
+
+        .account-item {
+            display: block;
+            padding: 12px 20px;
+            color: #000042;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+
+        .account-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Make inputs look like Lenskart */
+        .modal-content input.form-control {
+            background-color: #ffffff;
+            border: 1px solid #d3d3d3;
+        }
+
+        .modal-content input.form-control:focus {
+            box-shadow: none;
+            border-color: #000042;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+       TOP UTILITY BAR
+       ========================= -->
+    <div class="top-utility-bar d-none d-lg-block sticky-top">
+        <div class="container-fluid px-4">
+            <div class="d-flex justify-content-between align-items-center">
+
+                <ul class="utility-links">
+                    <li class="ps-0"><a href="https://www.lenskart.com/corporate">Corporate</a></li>
+                    <li><a href="https://www.lenskart.com/stores">StoreLocator</a></li>
+                    <li><a
+                            href="https://www.lenskart.sg/?utm_source=lenskart&utm_medium=india&utm_campaign=website">Singapore</a>
+                    </li>
+                    <li><a
+                            href="https://www.lenskart.com/en-ae/?utm_source=lenskart&utm_medium=india&utm_campaign=website">UAE</a>
+                    </li>
+                    <li><a href="https://www.johnjacobseyewear.com/">John Jacobs</a></li>
+                    <li><a href="https://aqualens.in/">Aqualens</a></li>
+                    <li><a href="https://www.lenskart.com/cobrowsing">Cobrowsing</a></li>
+                    <li><a href="https://medium.com/lenskart-engineering">Engineering Blog</a></li>
+                    <li><a href="https://partners.lenskart.com/">Partner With Us</a></li>
+                </ul>
+
+                <div>
+                    <a href="tel:9999899998" class="contact-number">
+                        <i class="bi bi-telephone"></i> 99998 99998
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================Navigation Bar ======================================================= -->
+    <nav class="navbar navbar-expand-lg shadow-sm sticky-top" style="background-color: #fcfcfccc; top: 37px;">
+        <div class="container-fluid">
+            <!-- =================================================== LOGO ======================================================== -->
+            <a class="navbar-brand" href="index.html">
+                <img src="data:image/png;base64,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"
+                    alt="LensKart" width="49" height="24">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- =================================================EyeGlasses =================================================== -->
+                    <li class="nav-item mega-dropdown py-2 px-3">
+                        <a class="nav-link fw-bold" style="color: #000042;" href="eyeglasses.html">EYEGLASSES</a>
+
+                        <div class="mega-menu p-4">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- ============================================ Men EyeGlasses ====================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/men-eye-desktop-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-men-premium.1june62png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-men-VC-1-16may.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-men-Hustlr.1june62png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-men-Essentials.1june62png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-men-All.1june62png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+                                    <!-- ======================================================Women EyeGlasses ========================================================= -->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/women-eye-desktop-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-Women-Premium.1june26png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-women-VC-1-16may.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-Women-Hustlr.1june26png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-Women-Essentials.1june26png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-Women-All.1june26png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+                                    <!-- ==========================================================Kids Eyeglasses ===================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/kids-eye-desktop-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-kids-VC-16may.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-Kids-Tweens.rjjpng.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-eye-kids-VC-2-16may.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- ===========================================================SunGlasses =================================================== -->
+                    <li class="nav-item mega-dropdown py-2 px-3">
+                        <a class="nav-link fw-bold" style="color: #000042;" href="sunglasses.html">SUNGLASSES</a>
+
+                        <div class="mega-menu p-4">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- ============================================ Men EyeGlasses ====================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/men-sun-desktop-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-men-premium-nm-270126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-men-VC-nm-270126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-sun-men-Hustlr.1june2png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-men-Essentials-desktop-menu-2201.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-men-All-desktop-menu-2201.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+                                    <!-- ======================================================Women EyeGlasses ========================================================= -->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/women-sun-desktop-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-women-premium-nm-270126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-women-VC-nm-270126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-sun-women-Hustlr.1june2png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-women-Essentials-desktop-menu-2201.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/sun-women-All-desktop-menu-2201.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+                                    <!-- ==========================================================Kids Eyeglasses ===================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/kids-sun-desktop-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/Desktop-menu-sun-kids-juniors.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/Desktop-menu-sun-kids-tweens.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/desktop-sun-kids-teens-nm-270126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- =========================================================== Contacts ================================================== -->
+                    <li class="nav-item mega-dropdown py-2 px-3">
+                        <a class="nav-link fw-bold " style="color: #000042;" href="#">CONTACTS</a>
+
+                        <div class="mega-menu p-4">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- ============================================ Clear Contacts ====================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/Frame_48096387-210126.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Clear-distance-power-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Clear-toric-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Clear-multi-focal-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Clear-All-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+
+                                    </div>
+
+                                    <!-- ====================================================== Color Contacts ========================================================= -->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/Frame_48096387-1-210126.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Color-zero-power-060226.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Color-with-power-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Color-color-combo-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+
+                                    <!-- ========================================================== Accessories ===================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/assesories-desktop-menu-2201.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-solution-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-CL-Color-accessories-210126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- ======================================================== Special Power =================================================== -->
+                    <li class="nav-item mega-dropdown py-2 px-3">
+                        <a class="nav-link fw-bold" style="color: #000042;" href="#">SPECIALPOWER</a>
+
+                        <div class="mega-menu p-4">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- ============================================ Pre-Fit Zero Power ====================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/pre-fit-zero-power-nm-270126.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/lk-blu-zero-power-nm-270126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/desktop-nav-menu-Special-Zero-power-Hustlr.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/Special-Zero-power-All-nm-270126.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+
+                                    <!-- ====================================================== Progressive Lens ========================================================= -->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/prog-desktop-nav-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-Special-progressive-men.10june2602png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-Special-progressive-women.10june2602png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/powersun-desktop-nav-menu.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-Special-power-sun-men.10june2602png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/New-bottom-sheets-Special-power-sun-women.10june2602png.png"
+                                                alt="John Jacobs" width="400" height="100">
+
+                                        </a>
+
+                                    </div>
+
+                                    <!-- ========================================================== Accessories ===================================================-->
+                                    <div class="col-md-4">
+                                        <a href="#">
+                                            <img src="https://static5.lenskart.com/media/uploads/reading-desktop-nav-menu.png"
+                                                alt="MEN Eyeglasses" width="400" height="100">
+                                        </a>
+
+
+                                        </a>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- ====================================================== Stores ========================================================= -->
+                    <li class="nav-item mega-dropdown py-2 px-3">
+                        <a class="nav-link fw-bold" style="color: #000042;" href="#">STORES</a>
+
+                        <div class="mega-menu p-4">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-md-5">
+                                        <img src="https://static5.lenskart.com/media/uploads/store-locator-nav-menu-210126.png"
+                                            alt="Lenskart Store" class="dropdown-banner-img" height="500" width="700">
+                                    </div>
+
+                                    <div class="col-md-7 text-center px-5">
+                                        <h3 class="fw-bold mb-4 text-dark" style="color: #000042 !important;">Find your
+                                            nearest Lenskart
+                                            Store – over 2500+ locations</h3>
+
+                                        <div class="row justify-content-center mb-4">
+                                            <div class="col-4 col-md-2 icon-grid-item">
+                                                <img src="https://static5.lenskart.com/media/uploads/delhi-210126.png"
+                                                    alt="Lenskart Store" class="dropdown-banner-img">
+                                            </div>
+                                            <div class="col-4 col-md-2 icon-grid-item">
+                                                <img src="https://static5.lenskart.com/media/uploads/bengalore-210126.png"
+                                                    alt="Lenskart Store" class="dropdown-banner-img">
+                                            </div>
+                                            <div class="col-4 col-md-2 icon-grid-item">
+                                                <img src="https://static5.lenskart.com/media/uploads/mumbai-210126.png"
+                                                    alt="Lenskart Store" class="dropdown-banner-img">
+                                            </div>
+                                            <div class="col-4 col-md-2 icon-grid-item">
+                                                <img src="https://static5.lenskart.com/media/uploads/ahemdabad-210126.png"
+                                                    alt="Lenskart Store" class="dropdown-banner-img">
+                                            </div>
+                                            <div class="col-4 col-md-2 icon-grid-item">
+                                                <img src="https://static5.lenskart.com/media/uploads/chennai-210126.png"
+                                                    alt="Lenskart Store" class="dropdown-banner-img">
+                                            </div>
+                                        </div>
+
+                                        <div class="row justify-content-center mb-4">
+                                            <div class="col-4 col-md-2 icon-grid-item">
+                                                <img src="https://static5.lenskart.com/media/uploads/hyderabad-210126.png"
+                                                    alt="Lenskart Store" class="dropdown-banner-img">
+                                            </div>
+                                        </div>
+
+                                        <button class="btn btn-dark px-3 py-2" style="background-color: #000042;">Locate
+                                            a Store</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+
+                    <!-- ======================================================== Try@Home ======================================== -->
+                    <li class="nav-item mega-dropdown py-2 px-3">
+                        <a class="nav-link fw-bold" style="color: #000042;" href="hto.html">TRY @ HOME</a>
+
+                        <div class="mega-menu p-4">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-md-5">
+                                        <img src="https://static5.lenskart.com/media/uploads/hto-nav-menu-210126.png"
+                                            alt="Try at Home" class="dropdown-banner-img">
+                                    </div>
+
+                                    <div class="col-md-1"></div>
+
+                                    <div class="col-md-6 text-center px-5">
+                                        <h3 class="fw-bold mb-4 text-dark" style="color: #000042 !important;">Get your
+                                            eyes checked at home
+                                        </h3>
+
+                                        <div class="row justify-content-center mb-4">
+                                            <div class="col-4 icon-grid-item">
+                                                <i class="bi bi-eye"></i>
+                                                <img src="https://static5.lenskart.com/media/uploads/hto-12-step-desktop-nav-menu.png"
+                                                    alt="Try at Home" class="dropdown-banner-img">
+                                            </div>
+                                            <div class="col-4 icon-grid-item">
+                                                <i class="bi bi-tools"></i>
+                                                <img src="https://static5.lenskart.com/media/uploads/hto-eye-test-desktop-nav-menu.png"
+                                                    alt="Try at Home" class="dropdown-banner-img">
+                                            </div>
+                                            <div class="col-4 icon-grid-item">
+                                                <i class="bi bi-eyeglasses"></i>
+                                                <img src="https://static5.lenskart.com/media/uploads/hto-try-frames-desktop-nav-menu.png"
+                                                    alt="Try at Home" class="dropdown-banner-img">
+                                            </div>
+                                        </div>
+
+                                        <button class="btn btn-dark px-4 py-3" style="background-color: #000042;">Book
+                                            appointment</button>
+                                        <br><br><br>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-item py-2 px-3 position-relative" id="search-container">
+                        <form class="d-flex" role="search" id="search-form">
+                            <input class="form-control me-1" id="search-input" type="search"
+                                placeholder="What are you looking for?" autocomplete="off"
+                                style="width: 300px; height: 40px; background-color: #F7F7F9; color: #000042;" />
+                        </form>
+                        <div id="search-dropdown" class="search-dropdown-menu shadow-sm"></div>
+                    </li>
+
+                    <li class="nav-item py-2 px-3">
+                        <a href="#">
+                            <img src="https://assets.lenskart.com/images/2026/01/19/Heart-2.svg" alt="Heart" width="30"
+                                height="30">
+                        </a>
+                    </li>
+
+                    <li class="nav-item py-2 px-3">
+                        <a href="cart.html" class="cart-nav-link">
+                            <img src="https://assets.lenskart.com/images/2026/01/19/local_mall-2.svg" alt="Heart"
+                                width="30" height="30">
+                        </a>
+                    </li>
+
+                    <!-- ==========================================
+                    ACCOUNT ICON & DROPDOWN
+                    ========================================== -->
+                    <li class="nav-item py-2 px-3 position-relative account-dropdown-container">
+                        <a href="#" class="text-decoration-none d-flex align-items-center" id="account-icon-link">
+                            <img src="https://assets.lenskart.com/images/2026/01/15/Account-Icon.svg" alt="Account"
+                                width="30" height="30">
+                            <!-- <span id="nav-user-greeting" class="ms-2 fw-bold" style="color: #000042; display: none;"></span> -->
+                        </a>
+
+                        <!-- Hover Dropdown -->
+                        <div class="account-dropdown-menu shadow-sm">
+                            <a href="#" class="account-item fw-bold" id="nav-auth-link" data-bs-toggle="modal"
+                                data-bs-target="#signInModal">Sign in/Sign up</a>
+                            <a href="#" class="account-item">Track Order</a>
+                            <a href="#" class="account-item">Locate a store</a>
+                            <a href="hto.html" class="account-item">Try @ Home</a>
+                            <a href="#" class="account-item text-danger fw-bold" id="nav-logout-link"
+                                style="display: none;">Sign
+                                Out</a>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid px-4 mt-4 mb-5">
+        <div class="row">
+
+            <!-- ==========================================
+                 LEFT COLUMN: GALLERY & CONTENT
+                 ========================================== -->
+            <div class="col-12 col-lg-7 pe-lg-4">
+
+                <!-- Main Gallery Area -->
+                <div class="d-flex mb-4">
+                    <!-- Vertical Thumbnails -->
+                    <div class="d-none d-md-flex flex-column gap-2 me-3" style="width: 80px;">
+                        <div class="gallery-thumb active"><img src="https://via.placeholder.com/80?text=Front"
+                                id="thumb-1" class="w-100 rounded"></div>
+                    </div>
+
+                    <!-- Main Large Image -->
+                    <div
+                        class="main-image-container flex-grow-1 bg-light rounded d-flex align-items-center justify-content-center position-relative p-5">
+                        <span
+                            class="position-absolute top-0 end-0 m-3 px-2 py-1 bg-white rounded-pill shadow-sm small fw-bold text-dark">
+                            4.8 <i class="bi bi-star-fill text-success"></i> <span
+                                class="text-muted fw-normal ms-1">44701</span>
+                        </span>
+                        <img id="product-main-image" src="" alt="Product Image" class="img-fluid"
+                            style="max-height: 400px;">
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex gap-3 mb-5 overflow-auto pb-2 custom-scrollbar">
+                    <button class="btn btn-outline-success rounded-pill px-4 fw-bold"><i class="bi bi-shop"></i> Nearby
+                        Stores</button>
+                    <button class="btn btn-outline-success rounded-pill px-4 fw-bold"><i class="bi bi-badge-3d"></i>
+                        360°</button>
+                    <button class="btn btn-success rounded-pill px-4 fw-bold text-white"
+                        style="background-color: #00b386; border-color: #00b386;"><i class="bi bi-emoji-sunglasses"></i>
+                        Try on</button>
+                    <button class="btn btn-outline-dark rounded-pill px-4 fw-bold"><i class="bi bi-intersect"></i>
+                        Similar</button>
+                </div>
+
+                <!-- How to Buy Your Glasses -->
+                <h4 class="fw-bold mb-3" style="color: #000042;">How to Buy Your Glasses</h4>
+                <div class="d-flex gap-3 mb-5 overflow-auto pb-2 hide-scrollbar">
+                    <div class="info-card bg-navy text-white rounded" style="width: fit-content;">
+                        <img src="https://static5.lenskart.com/media/uploads/Select_the__right_frame311025.png"
+                            height="300" style="border-radius: 10px;" alt="">
+
+                    </div>
+                    <div class="info-card bg-navy text-white rounded" style="width: fit-content;">
+                        <img src="https://static5.lenskart.com/media/uploads/Find_your_frame_size311025.png"
+                            height="300" style="border-radius: 10px;" alt="">
+
+                    </div>
+                    <div class="info-card bg-navy text-white rounded" style="width: fit-content;">
+                        <img src="https://static5.lenskart.com/media/uploads/Lens_&_power_coverage311025.png"
+                            height="300" style="border-radius: 10px;" alt="">
+
+                    </div>
+                    <div class="info-card bg-navy text-white rounded" style="width: fit-content;">
+                        <img src="https://static5.lenskart.com/media/uploads/Lenskarts_return_policy.png" height="300"
+                            style="border-radius: 10px;" alt="">
+
+                    </div>
+                    <div class="info-card bg-navy text-white rounded" style="width: fit-content;">
+                        <img src="https://static5.lenskart.com/media/uploads/Thumbnail_Gold_membership-5432.png"
+                            height="300" style="border-radius: 10px;" alt="">
+
+                    </div>
+                </div>
+
+                <!-- Styling Ideas -->
+                <h4 class="fw-bold mb-3" style="color: #000042;">Styling Ideas</h4>
+                <div class="row g-2 mb-5">
+                    <div class="col-8 col-md-4"><img
+                            src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//l/i/dark-night-full-rim-square-air-essentials-la-e15417-w-c10-eyeglasses_207671_5_15_02_2025.png"
+                            class="w-100 rounded"></div>
+                    <div class="col-8 col-md-4"><img
+                            src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//l/i/dark-night-full-rim-square-air-essentials-la-e15417-w-c10-eyeglasses_207671_6_15_02_2025.png"
+                            class="w-100 rounded"></div>
+                    <div class="col-8 col-md-4"><img
+                            src="https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//l/i/dark-night-full-rim-square-air-essentials-la-e15417-w-c10-eyeglasses_207671_7_15_02_2025.png"
+                            class="w-100 rounded"></div>
+                </div>
+
+
+            </div>
+
+            <!-- ==========================================
+                 RIGHT COLUMN: STICKY PRODUCT DETAILS
+                 ========================================== -->
+            <div class="col-12 col-lg-5">
+                <div class="sticky-product-details">
+
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                        <h3 id="product-title" class="fw-bold mb-0" style="color: #000042;">Loading...</h3>
+                        <div class="d-flex gap-3 text-muted fs-5">
+                            <i class="bi bi-share cursor-pointer"></i>
+                            <i class="bi bi-suit-heart cursor-pointer"></i>
+                        </div>
+                    </div>
+                    <p id="product-subtitle" class="text-muted small mb-3">Loading details...</p>
+
+                    <!-- Price Block -->
+                    <div class="mb-3">
+                        <span id="product-price" class="fs-4 fw-bold text-dark">₹...</span> <span
+                            class="text-muted small ms-1">with Free BLU lenses</span><br>
+                        <span id="product-old-price" class="text-decoration-line-through text-muted small">₹...</span>
+                        <span class="fw-bold small ms-1" style="color: #00bac6;">(25% OFF)</span>
+                    </div>
+
+                    <!-- Promo Banner -->
+                    <div class="p-3 rounded mb-4" style="background-color: #fdf5f3;">
+                        <h6 class="fw-bold mb-2" style="color: #000042;">Limited Period Offer</h6>
+                        <p class="small mb-0 text-dark"><i class="bi bi-patch-check-fill text-primary"></i> Use code
+                            SINGLE for this price</p>
+                    </div>
+
+                    <!-- Product Type -->
+                    <h6 class="fw-bold text-dark mb-3">Product Type</h6>
+                    <div class="d-flex gap-2 mb-4 overflow-auto pb-2 custom-scrollbar">
+                        <div class="type-box active p-2 text-center rounded border border-dark"
+                            style="min-width: 120px; cursor: pointer;">
+                            <span class="d-block fw-bold" style="color: #000042; font-size: 0.9rem;">Powered
+                                Eyeglass</span>
+                            <span class="small text-muted" style="font-size: 0.75rem;">With Power</span>
+                        </div>
+                        <div class="type-box p-2 text-center rounded border border-light bg-light"
+                            style="min-width: 120px; cursor: pointer;">
+                            <span class="d-block fw-bold text-muted" style="font-size: 0.9rem;">Zero Power</span>
+                            <span class="small text-muted" style="font-size: 0.75rem;">Screen Glass</span>
+                        </div>
+                        <div class="type-box p-2 text-center rounded border border-light bg-light"
+                            style="min-width: 120px; cursor: pointer;">
+                            <span class="d-block fw-bold text-muted" style="font-size: 0.9rem;">Reading Glasses</span>
+                            <span class="small text-muted" style="font-size: 0.75rem;">+ Positive Power</span>
+                        </div>
+                    </div>
+
+                    <!-- Frame Size -->
+                    <h6 class="fw-bold text-dark mb-3">Frame Size:</h6>
+                    <div class="d-flex gap-3 mb-4">
+                        <span
+                            class="size-circle border rounded-circle d-flex align-items-center justify-content-center text-muted">S</span>
+                        <span
+                            class="size-circle border border-dark rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark">M</span>
+                        <span
+                            class="size-circle border rounded-circle d-flex align-items-center justify-content-center text-muted">L</span>
+                        <span
+                            class="size-circle border rounded-circle d-flex align-items-center justify-content-center text-muted">XL</span>
+                    </div>
+
+                    <!-- Delivery Details -->
+                    <h6 class="fw-bold text-dark mb-3">Delivery Details</h6>
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control" placeholder="Enter pincode">
+                        <button class="btn btn-outline-secondary" type="button">Check</button>
+                    </div>
+                    <div class="bg-light p-3 rounded mb-4 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1 text-dark fw-bold" style="font-size: 0.9rem;">Check delivery details</h6>
+                            <p class="small text-muted mb-0">Express delivery might be applicable</p>
+                        </div>
+                        <i class="bi bi-geo-alt-fill text-success fs-4"></i>
+                    </div>
+
+                    <!-- We Assure You -->
+                    <h6 class="fw-bold text-dark mb-3">We Assure you</h6>
+                    <div class="row text-center mb-4">
+                        <div class="col-4">
+                            <!-- <i class="bi bi-box-seam text-success fs-2 mb-2"></i>
+                            <h6 class="small fw-bold text-dark mb-1">No Questions Asked Returns</h6>
+                            <a href="#" class="small text-success text-decoration-none"
+                                style="font-size: 0.75rem;">Learn More <i class="bi bi-caret-right-fill"></i></a> -->
+                            <img src="https://static5.lenskart.com/media/uploads/LK-promise-return-IN-2312.png"
+                                height="220" alt="">
+                        </div>
+                        <div class="col-4">
+                            <!-- <i class="bi bi-arrow-repeat text-success fs-2 mb-2"></i>
+                            <h6 class="small fw-bold text-dark mb-1">Easy 14 day Exchange</h6>
+                            <a href="#" class="small text-success text-decoration-none"
+                                style="font-size: 0.75rem;">Learn More <i class="bi bi-caret-right-fill"></i></a> -->
+                            <img src="https://static5.lenskart.com/media/uploads/LK-promise-exchange-IN-2312.png"
+                                height="220" alt="">
+                        </div>
+                        <div class="col-4">
+                            <!-- <i class="bi bi-shield-check text-success fs-2 mb-2"></i>
+                            <h6 class="small fw-bold text-dark mb-1">365 days Warranty</h6>
+                            <a href="#" class="small text-success text-decoration-none"
+                                style="font-size: 0.75rem;">Learn More <i class="bi bi-caret-right-fill"></i></a> -->
+                            <img src="https://static5.lenskart.com/media/uploads/LK-promise-warranty-IN-2312.png"
+                                height="220" alt="">
+                        </div>
+                    </div>
+
+                    <!-- Add To Cart Button -->
+                    <button id="btn-add-to-cart" class="btn w-100 py-3 text-white fw-bold fs-5 rounded sticky-bottom"
+                        style="background-color: #000042; transition: opacity 0.2s; bottom: 20px;">
+                        Add to Cart
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+     SIGN IN MODAL
+     ========================================== -->
+        <div class="modal fade" id="signInModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0" style="border-radius: 16px; overflow: hidden;">
+                    <div class="modal-header border-0 pb-0">
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body px-5 pb-5 pt-2">
+                        <h4 class="fw-bold mb-4" style="color: #000042;">Sign In</h4>
+                        <form id="signInForm">
+                            <div class="mb-4">
+                                <input type="email" class="form-control py-3" id="signInEmail"
+                                    placeholder="Mobile / Email" required style="border-radius: 12px;">
+                            </div>
+                            <div class="mb-4">
+                                <input type="password" class="form-control py-3" id="signInPassword"
+                                    placeholder="Password" required style="border-radius: 12px;">
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="whatsappCheck" checked>
+                                <label class="form-check-label small" for="whatsappCheck">
+                                    Get updates on Whatsapp <i class="bi bi-whatsapp text-success"></i>
+                                </label>
+                            </div>
+
+                            <p class="small text-danger d-none" id="signInError">Invalid email or password.</p>
+
+                            <button type="submit" class="btn w-100 py-3 fw-bold rounded-pill"
+                                style="background-color: #cccccc; color: #000042;">Sign In</button>
+                        </form>
+                        <div class="mt-4 small text-center">
+                            New member? <a href="#" id="switchToSignUp"
+                                class="fw-bold text-decoration-none text-dark border-bottom border-dark">Create an
+                                Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+     SIGN UP MODAL
+     ========================================== -->
+        <div class="modal fade" id="signUpModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0" style="border-radius: 16px; overflow: hidden;">
+                    <div class="modal-header border-0 pb-0">
+                        <h4 class="fw-bold ms-3 mt-2" style="color: #000042;">Create an Account</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body px-5 pb-5 pt-3">
+                        <form id="signUpForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control py-2" id="regFirstName" placeholder="First Name*"
+                                    required style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control py-2" id="regLastName" placeholder="Last Name"
+                                    style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control py-2" id="regMobile" placeholder="+91 Mobile*"
+                                    required style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control py-2" id="regEmail" placeholder="Email*"
+                                    required style="border-radius: 10px;">
+                            </div>
+                            <div class="mb-4">
+                                <input type="password" class="form-control py-2" id="regPassword"
+                                    placeholder="Password*" required style="border-radius: 10px;">
+                            </div>
+
+                            <p class="small text-danger d-none" id="signUpError">Email already registered.</p>
+
+                            <p class="small text-muted mb-4">By creating this account, you agree to our <a href="#"
+                                    class="text-dark fw-bold">Terms of Service</a> & <a href="#"
+                                    class="text-dark fw-bold">Privacy
+                                    Policy</a>.</p>
+
+                            <button type="submit" class="btn w-100 py-3 fw-bold rounded-pill"
+                                style="background-color: #cccccc; color: #000042;">Create an Account</button>
+                        </form>
+                        <div class="mt-4 small text-center">
+                            Have an account? <a href="#" id="switchToSignIn"
+                                class="fw-bold text-decoration-none text-dark border-bottom border-dark">Sign In</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- jQuery, Bootstrap & Products Database -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- IMPORTANT: Link your products.js file here so this page can access the data -->
+    <script src="products.js"></script>
+
+    <!-- Script logic will go here -->
+    <script>
+        $(document).ready(function () {
+
+            // 1. EXTRACT PRODUCT ID FROM THE URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+
+            // 2. FIND THE PRODUCT IN OUR DATABASE
+            // Note: This requires products.js to be loaded above this script
+            let currentProduct = null;
+            if (typeof products !== 'undefined') {
+                currentProduct = products.find(p => p.id === productId);
+            }
+
+            // 3. POPULATE THE DOM IF PRODUCT IS FOUND
+            if (currentProduct) {
+                $('#product-title').text(currentProduct.name);
+                $('#product-subtitle').text(currentProduct.category.toUpperCase() + " | " + currentProduct.brand);
+                $('#product-price').text('₹' + currentProduct.price);
+
+                // Calculate a dummy "old price" for the strikethrough (assuming 25% off)
+                let oldPrice = Math.round(currentProduct.price * 1.33);
+                $('#product-old-price').text('₹' + oldPrice);
+
+                // Update the main image and the first thumbnail
+                $('#product-main-image').attr('src', currentProduct.image);
+                $('#thumb-1').attr('src', currentProduct.image);
+
+                // Update document title for realism
+                document.title = currentProduct.name + " - Lenskart";
+            } else {
+                // Fallback if accessed without a valid ID
+                $('#product-title').text('Product Not Found');
+                $('#product-subtitle').text('Please return to the store.');
+                $('#product-price').text('--');
+                $('#product-old-price').text('--');
+            }
+
+            // 4. ADD TO CART LOGIC (Phase 4 Setup)
+            $('#btn-add-to-cart').click(function () {
+                if (!currentProduct) {
+                    alert("Error: No product to add.");
+                    return;
+                }
+
+                // Fetch existing cart from localStorage (or create empty array)
+                let cart = JSON.parse(localStorage.getItem('lenskartCart')) || [];
+
+                // Check if the product is already in the cart
+                let existingItem = cart.find(item => item.id === currentProduct.id);
+
+                if (existingItem) {
+                    // Increase quantity if it's already there
+                    existingItem.quantity += 1;
+                } else {
+                    // Add new item object to cart
+                    cart.push({
+                        id: currentProduct.id,
+                        name: currentProduct.name,
+                        price: currentProduct.price,
+                        image: currentProduct.image,
+                        quantity: 1
+                    });
+                }
+
+                // Save back to localStorage
+                localStorage.setItem('lenskartCart', JSON.stringify(cart));
+
+                // Visual Feedback
+                let originalText = $(this).text();
+                $(this).html('<i class="bi bi-check-circle-fill"></i> Added to Cart!').css('background-color', '#00b386');
+
+                setTimeout(() => {
+                    $(this).text(originalText).css('background-color', '#000042');
+                }, 2000);
+            });
+
+            // ==========================================
+            // SMART SEARCH BAR LOGIC
+            // ==========================================
+            const $searchInput = $('#search-input');
+            const $searchDropdown = $('#search-dropdown');
+            const $searchForm = $('#search-form');
+
+            // 1. Listen for typing in the search bar
+            $searchInput.on('keyup focus', function () {
+                let query = $(this).val().toLowerCase().trim();
+
+                // If query is too short, hide the dropdown to save processing
+                if (query.length < 2) {
+                    $searchDropdown.hide();
+                    return;
+                }
+
+                // Filter the products.js array
+                let matches = products.filter(product => {
+                    // Check if the query matches the name, brand, or any keywords
+                    let inName = product.name.toLowerCase().includes(query);
+                    let inBrand = product.brand.toLowerCase().includes(query);
+                    let inKeywords = product.keywords.some(kw => kw.toLowerCase().includes(query));
+                    return inName || inBrand || inKeywords;
+                });
+
+                // Clear current dropdown HTML
+                $searchDropdown.empty();
+
+                if (matches.length > 0) {
+                    // Take only the top 4 results for the quick dropdown
+                    let topMatches = matches.slice(0, 4);
+
+                    // Generate HTML for each match (Scenario A)
+                    topMatches.forEach(match => {
+                        let html = `
+                <a href="product.html?id=${match.id}" class="search-result-item">
+                    <img src="${match.image}" class="search-result-img" alt="${match.name}">
+                    <div class="search-result-details">
+                        <h6 class="text-truncate" style="max-width: 200px;">${match.name}</h6>
+                        <p>₹${match.price}</p>
+                    </div>
+                </a>
+            `;
+                        $searchDropdown.append(html);
+                    });
+
+                    // Add a "See all results" routing link at the bottom (Scenario B)
+                    $searchDropdown.append(`
+            <a href="search.html?q=${encodeURIComponent(query)}" class="search-see-all">
+                See all results for "${query}"
+            </a>
+        `);
+
+                    $searchDropdown.show();
+                } else {
+                    $searchDropdown.html('<div class="p-3 text-muted small text-center">No products found</div>');
+                    $searchDropdown.show();
+                }
+            });
+
+            // 2. Hide dropdown when clicking outside of it
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('#search-container').length) {
+                    $searchDropdown.hide();
+                }
+            });
+
+            // 3. Handle 'Enter' key submission (Scenario B)
+            $searchForm.on('submit', function (e) {
+                e.preventDefault(); // Stop the default page reload
+                let query = $searchInput.val().trim();
+                if (query.length > 0) {
+                    window.location.href = 'search.html?q=' + encodeURIComponent(query);
+                }
+            });
+
+            // ==========================================
+            // MODAL SWITCHING LOGIC
+            // ==========================================
+            $('#switchToSignUp').click(function (e) {
+                e.preventDefault();
+                $('#signInModal').modal('hide'); // Hide Login
+                setTimeout(() => { $('#signUpModal').modal('show'); }, 400); // Show Register
+            });
+
+            $('#switchToSignIn').click(function (e) {
+                e.preventDefault();
+                $('#signUpModal').modal('hide'); // Hide Register
+                setTimeout(() => { $('#signInModal').modal('show'); }, 400); // Show Login
+            });
+
+
+            // ==========================================
+            // AUTHENTICATION LOGIC (LOCAL STORAGE)
+            // ==========================================
+
+            // 1. Check if user is already logged in on page load
+            // ==========================================
+            // 1. Check if user is already logged in on page load
+            // ==========================================
+            function checkLoginState() {
+                let activeUser = JSON.parse(localStorage.getItem('lenskartActiveUser'));
+                if (activeUser) {
+                    // Update UI for logged-in state
+                    $('#nav-auth-link').hide();
+                    $('#nav-logout-link').show();
+                    $('#nav-user-greeting').text('Hi, ' + activeUser.firstName).show();
+
+                    // [NEW] Unlock the Product Page Button
+                    if ($('#btn-add-to-cart').length) {
+                        $('#btn-add-to-cart').prop('disabled', false).text('Add to Cart').css({ 'background-color': '#000042', 'color': '#ffffff' });
+                    }
+                } else {
+                    // Update UI for logged-out state
+                    $('#nav-auth-link').show();
+                    $('#nav-logout-link').hide();
+                    $('#nav-user-greeting').hide();
+
+                    // [NEW] Lock the Product Page Button
+                    if ($('#btn-add-to-cart').length) {
+                        $('#btn-add-to-cart').prop('disabled', true).text('Sign in to buy').css({ 'background-color': '#cccccc', 'color': '#666666' });
+                    }
+                }
+            }
+            checkLoginState(); // Run immediately
+
+            // ==========================================
+            // [NEW] Cart Icon Interceptor
+            // ==========================================
+            $('.cart-nav-link').click(function (e) {
+                let activeUser = JSON.parse(localStorage.getItem('lenskartActiveUser'));
+
+                // If the user is NOT logged in
+                if (!activeUser) {
+                    e.preventDefault(); // Stop the browser from going to cart.html
+                    $('#signInModal').modal('show'); // Force the login modal to open
+                }
+                // If they ARE logged in, the script does nothing and lets them go to cart.html normally!
+            });
+
+            // 2. Handle Registration
+            $('#signUpForm').submit(function (e) {
+                e.preventDefault();
+
+                // Grab values
+                let userObj = {
+                    firstName: $('#regFirstName').val(),
+                    lastName: $('#regLastName').val(),
+                    mobile: $('#regMobile').val(),
+                    email: $('#regEmail').val().toLowerCase(),
+                    password: $('#regPassword').val()
+                };
+
+                // Get existing users or create empty array
+                let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
+
+                // Check if email exists
+                let userExists = usersDB.find(u => u.email === userObj.email);
+
+                if (userExists) {
+                    $('#signUpError').removeClass('d-none');
+                } else {
+                    $('#signUpError').addClass('d-none');
+                    // Save user to DB
+                    usersDB.push(userObj);
+                    localStorage.setItem('lenskartUsersDB', JSON.stringify(usersDB));
+
+                    // Auto-login after registration
+                    localStorage.setItem('lenskartActiveUser', JSON.stringify(userObj));
+
+                    // Close modal, reset form, update UI
+                    $('#signUpModal').modal('hide');
+                    this.reset();
+                    checkLoginState();
+                    alert("Account created successfully!");
+                }
+            });
+
+            // 3. Handle Login
+            $('#signInForm').submit(function (e) {
+                e.preventDefault();
+
+                let email = $('#signInEmail').val().toLowerCase();
+                let password = $('#signInPassword').val();
+
+                // Fetch DB
+                let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
+
+                // Find match
+                let validUser = usersDB.find(u => u.email === email && u.password === password);
+
+                if (validUser) {
+                    $('#signInError').addClass('d-none');
+                    // Login successful
+                    localStorage.setItem('lenskartActiveUser', JSON.stringify(validUser));
+
+                    // Close modal, reset form, update UI
+                    $('#signInModal').modal('hide');
+                    this.reset();
+                    checkLoginState();
+                } else {
+                    // Login failed
+                    $('#signInError').removeClass('d-none');
+                }
+            });
+
+            // 4. Handle Logout
+            $('#nav-logout-link').click(function (e) {
+                e.preventDefault();
+                localStorage.removeItem('lenskartActiveUser'); // Delete active session
+                checkLoginState(); // Reset UI
+                alert("You have been signed out.");
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
