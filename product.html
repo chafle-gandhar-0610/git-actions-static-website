@@ -1220,59 +1220,45 @@
     <script>
         $(document).ready(function () {
 
-            // 1. EXTRACT PRODUCT ID FROM THE URL
             const urlParams = new URLSearchParams(window.location.search);
             const productId = parseInt(urlParams.get('id'));
 
-            // 2. FIND THE PRODUCT IN OUR DATABASE
-            // Note: This requires products.js to be loaded above this script
             let currentProduct = null;
             if (typeof products !== 'undefined') {
                 currentProduct = products.find(p => p.id === productId);
             }
 
-            // 3. POPULATE THE DOM IF PRODUCT IS FOUND
             if (currentProduct) {
                 $('#product-title').text(currentProduct.name);
                 $('#product-subtitle').text(currentProduct.category.toUpperCase() + " | " + currentProduct.brand);
                 $('#product-price').text('₹' + currentProduct.price);
 
-                // Calculate a dummy "old price" for the strikethrough (assuming 25% off)
                 let oldPrice = Math.round(currentProduct.price * 1.33);
                 $('#product-old-price').text('₹' + oldPrice);
 
-                // Update the main image and the first thumbnail
                 $('#product-main-image').attr('src', currentProduct.image);
                 $('#thumb-1').attr('src', currentProduct.image);
 
-                // Update document title for realism
                 document.title = currentProduct.name + " - Lenskart";
             } else {
-                // Fallback if accessed without a valid ID
                 $('#product-title').text('Product Not Found');
                 $('#product-subtitle').text('Please return to the store.');
                 $('#product-price').text('--');
                 $('#product-old-price').text('--');
             }
 
-            // 4. ADD TO CART LOGIC (Phase 4 Setup)
             $('#btn-add-to-cart').click(function () {
                 if (!currentProduct) {
                     alert("Error: No product to add.");
                     return;
                 }
 
-                // Fetch existing cart from localStorage (or create empty array)
                 let cart = JSON.parse(localStorage.getItem('lenskartCart')) || [];
-
-                // Check if the product is already in the cart
                 let existingItem = cart.find(item => item.id === currentProduct.id);
 
                 if (existingItem) {
-                    // Increase quantity if it's already there
                     existingItem.quantity += 1;
                 } else {
-                    // Add new item object to cart
                     cart.push({
                         id: currentProduct.id,
                         name: currentProduct.name,
@@ -1282,10 +1268,8 @@
                     });
                 }
 
-                // Save back to localStorage
                 localStorage.setItem('lenskartCart', JSON.stringify(cart));
 
-                // Visual Feedback
                 let originalText = $(this).text();
                 $(this).html('<i class="bi bi-check-circle-fill"></i> Added to Cart!').css('background-color', '#00b386');
 
@@ -1294,40 +1278,31 @@
                 }, 2000);
             });
 
-            // ==========================================
-            // SMART SEARCH BAR LOGIC
-            // ==========================================
+            // ========================================== SEARCH BAR  ==========================================
             const $searchInput = $('#search-input');
             const $searchDropdown = $('#search-dropdown');
             const $searchForm = $('#search-form');
 
-            // 1. Listen for typing in the search bar
             $searchInput.on('keyup focus', function () {
                 let query = $(this).val().toLowerCase().trim();
 
-                // If query is too short, hide the dropdown to save processing
                 if (query.length < 2) {
                     $searchDropdown.hide();
                     return;
                 }
 
-                // Filter the products.js array
                 let matches = products.filter(product => {
-                    // Check if the query matches the name, brand, or any keywords
                     let inName = product.name.toLowerCase().includes(query);
                     let inBrand = product.brand.toLowerCase().includes(query);
                     let inKeywords = product.keywords.some(kw => kw.toLowerCase().includes(query));
                     return inName || inBrand || inKeywords;
                 });
 
-                // Clear current dropdown HTML
                 $searchDropdown.empty();
 
                 if (matches.length > 0) {
-                    // Take only the top 4 results for the quick dropdown
                     let topMatches = matches.slice(0, 4);
 
-                    // Generate HTML for each match (Scenario A)
                     topMatches.forEach(match => {
                         let html = `
                 <a href="product.html?id=${match.id}" class="search-result-item">
@@ -1355,14 +1330,12 @@
                 }
             });
 
-            // 2. Hide dropdown when clicking outside of it
             $(document).on('click', function (e) {
                 if (!$(e.target).closest('#search-container').length) {
                     $searchDropdown.hide();
                 }
             });
 
-            // 3. Handle 'Enter' key submission (Scenario B)
             $searchForm.on('submit', function (e) {
                 e.preventDefault(); // Stop the default page reload
                 let query = $searchInput.val().trim();
@@ -1377,69 +1350,52 @@
             $('#switchToSignUp').click(function (e) {
                 e.preventDefault();
                 $('#signInModal').modal('hide'); // Hide Login
-                setTimeout(() => { $('#signUpModal').modal('show'); }, 400); // Show Register
+                setTimeout(() => { $('#signUpModal').modal('show'); }, 400);
             });
 
             $('#switchToSignIn').click(function (e) {
                 e.preventDefault();
                 $('#signUpModal').modal('hide'); // Hide Register
-                setTimeout(() => { $('#signInModal').modal('show'); }, 400); // Show Login
+                setTimeout(() => { $('#signInModal').modal('show'); }, 400); 
             });
 
 
-            // ==========================================
-            // AUTHENTICATION LOGIC (LOCAL STORAGE)
-            // ==========================================
+            // ========================================== AUTHENTICATION ==========================================
 
-            // 1. Check if user is already logged in on page load
-            // ==========================================
-            // 1. Check if user is already logged in on page load
-            // ==========================================
             function checkLoginState() {
                 let activeUser = JSON.parse(localStorage.getItem('lenskartActiveUser'));
                 if (activeUser) {
-                    // Update UI for logged-in state
                     $('#nav-auth-link').hide();
                     $('#nav-logout-link').show();
                     $('#nav-user-greeting').text('Hi, ' + activeUser.firstName).show();
 
-                    // [NEW] Unlock the Product Page Button
                     if ($('#btn-add-to-cart').length) {
                         $('#btn-add-to-cart').prop('disabled', false).text('Add to Cart').css({ 'background-color': '#000042', 'color': '#ffffff' });
                     }
                 } else {
-                    // Update UI for logged-out state
                     $('#nav-auth-link').show();
                     $('#nav-logout-link').hide();
                     $('#nav-user-greeting').hide();
 
-                    // [NEW] Lock the Product Page Button
                     if ($('#btn-add-to-cart').length) {
                         $('#btn-add-to-cart').prop('disabled', true).text('Sign in to buy').css({ 'background-color': '#cccccc', 'color': '#666666' });
                     }
                 }
             }
-            checkLoginState(); // Run immediately
+            checkLoginState(); 
 
-            // ==========================================
-            // [NEW] Cart Icon Interceptor
-            // ==========================================
             $('.cart-nav-link').click(function (e) {
                 let activeUser = JSON.parse(localStorage.getItem('lenskartActiveUser'));
 
-                // If the user is NOT logged in
                 if (!activeUser) {
-                    e.preventDefault(); // Stop the browser from going to cart.html
-                    $('#signInModal').modal('show'); // Force the login modal to open
+                    e.preventDefault(); 
+                    $('#signInModal').modal('show');
                 }
-                // If they ARE logged in, the script does nothing and lets them go to cart.html normally!
             });
 
-            // 2. Handle Registration
             $('#signUpForm').submit(function (e) {
                 e.preventDefault();
 
-                // Grab values
                 let userObj = {
                     firstName: $('#regFirstName').val(),
                     lastName: $('#regLastName').val(),
@@ -1447,25 +1403,17 @@
                     email: $('#regEmail').val().toLowerCase(),
                     password: $('#regPassword').val()
                 };
-
-                // Get existing users or create empty array
                 let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
-
-                // Check if email exists
                 let userExists = usersDB.find(u => u.email === userObj.email);
 
                 if (userExists) {
                     $('#signUpError').removeClass('d-none');
                 } else {
                     $('#signUpError').addClass('d-none');
-                    // Save user to DB
                     usersDB.push(userObj);
                     localStorage.setItem('lenskartUsersDB', JSON.stringify(usersDB));
-
-                    // Auto-login after registration
                     localStorage.setItem('lenskartActiveUser', JSON.stringify(userObj));
 
-                    // Close modal, reset form, update UI
                     $('#signUpModal').modal('hide');
                     this.reset();
                     checkLoginState();
@@ -1473,39 +1421,30 @@
                 }
             });
 
-            // 3. Handle Login
             $('#signInForm').submit(function (e) {
                 e.preventDefault();
 
                 let email = $('#signInEmail').val().toLowerCase();
                 let password = $('#signInPassword').val();
-
-                // Fetch DB
                 let usersDB = JSON.parse(localStorage.getItem('lenskartUsersDB')) || [];
-
-                // Find match
                 let validUser = usersDB.find(u => u.email === email && u.password === password);
 
                 if (validUser) {
                     $('#signInError').addClass('d-none');
-                    // Login successful
                     localStorage.setItem('lenskartActiveUser', JSON.stringify(validUser));
 
-                    // Close modal, reset form, update UI
                     $('#signInModal').modal('hide');
                     this.reset();
                     checkLoginState();
                 } else {
-                    // Login failed
                     $('#signInError').removeClass('d-none');
                 }
             });
 
-            // 4. Handle Logout
             $('#nav-logout-link').click(function (e) {
                 e.preventDefault();
-                localStorage.removeItem('lenskartActiveUser'); // Delete active session
-                checkLoginState(); // Reset UI
+                localStorage.removeItem('lenskartActiveUser'); 
+                checkLoginState();
                 alert("You have been signed out.");
             });
 
